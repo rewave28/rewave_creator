@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0a1a" />
+  <meta name="theme-color" content="#06140f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Rewave Vault" />
-  <title>Rewave • Supercell Creator Vault</title>
+  <meta name="apple-mobile-web-app-title" content="rewave Vault" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b241b'/%3E%3Cpath d='M16 32c0-10 7-17 16-17s16 7 16 17v6H16v-6z' fill='%2310b981' stroke='%2305110d' stroke-width='3'/%3E%3Crect x='19' y='26' width='26' height='14' rx='5' fill='%23064e3b' stroke='%2305110d' stroke-width='3'/%3E%3Ccircle cx='26' cy='33' r='2.5' fill='%23fde047'/%3E%3Ccircle cx='38' cy='33' r='2.5' fill='%23fde047'/%3E%3Cpath d='M15 44c0-5 7-8 17-8s17 3 17 8l-5 5-6-3-6 4-6-4-6 3-5-5z' fill='%23a7f3d0' stroke='%2305110d' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>rewave • Supercell Creator Vault</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +20,10 @@
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            void: '#090712',
-            surface: '#110d22',
-            card: '#16112b',
-            cardHover: '#1d1738',
-            neonGreen: '#34d399',
-            creatorGold: '#fbbf24',
+            void: '#050e0a',
+            surface: '#091812',
+            card: '#0d2018',
+            cardHover: '#122b20',
           }
         }
       }
@@ -32,112 +31,151 @@
   </script>
   <style>
     body {
-      background-color: #090712;
-      color: #f3f0ff;
+      background-color: #050e0a;
+      color: #ecfdf5;
       background-image:
-        radial-gradient(circle at 18% 0%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(88, 28, 135, 0.2) 0%, transparent 55%);
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(5, 150, 105, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(20, 83, 45, 0.22) 0%, transparent 55%);
       background-attachment: fixed;
     }
-    .cosmic-banner {
-      background: linear-gradient(135deg, #1b1038 0%, #271452 45%, #122238 100%);
+    .emerald-banner {
+      background: linear-gradient(135deg, #09241a 0%, #0d3626 48%, #071b14 100%);
       position: relative;
       overflow: hidden;
     }
-    .cosmic-banner::before {
+    .emerald-banner::before {
       content: "";
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1px 1px at 90px 70px, rgba(255,255,255,0.45), transparent),
-        radial-gradient(2px 2px at 170px 25px, rgba(250,204,21,0.7), transparent),
-        radial-gradient(1.5px 1.5px at 260px 80px, rgba(52,211,153,0.6), transparent),
-        radial-gradient(1px 1px at 340px 40px, rgba(255,255,255,0.5), transparent);
-      background-size: 380px 110px;
-      opacity: 0.7;
+        radial-gradient(1.5px 1.5px at 24px 28px, rgba(167,243,208,0.55), transparent),
+        radial-gradient(1.5px 1.5px at 120px 72px, rgba(250,204,21,0.55), transparent),
+        radial-gradient(2px 2px at 210px 30px, rgba(52,211,153,0.65), transparent),
+        radial-gradient(1px 1px at 310px 76px, rgba(255,255,255,0.4), transparent);
+      background-size: 360px 105px;
+      opacity: 0.65;
       pointer-events: none;
     }
+    .creator-badge {
+      background: linear-gradient(90deg, #0284c7 0%, #0369a1 65%, #0284c7 100%);
+      box-shadow: 0 3px 0 #041322, 0 6px 16px rgba(2, 132, 199, 0.3);
+    }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #090712; }
-    ::-webkit-scrollbar-thumb { background: #2e2354; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #43337a; }
+    ::-webkit-scrollbar-track { background: #050e0a; }
+    ::-webkit-scrollbar-thumb { background: #184231; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #225c44; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-purple-500/35 selection:text-purple-100 relative overflow-x-hidden">
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/35 selection:text-emerald-100 relative overflow-x-hidden">
 
   <!-- Decorative Floating Watermark Pins -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-[0.06]">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-[0.05]">
     <div id="bgPinLeft" class="w-64 h-64 -left-12 top-36 fixed -rotate-12"></div>
     <div id="bgPinRight" class="w-72 h-72 -right-14 bottom-16 fixed rotate-12"></div>
   </div>
 
-  <!-- Top Creator Bar & Header -->
-  <header class="sticky top-0 z-30 border-b border-purple-900/50 bg-[#0d091d]/90 backdrop-blur-xl">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-emerald-900/60 bg-[#06130e]/92 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand + Avatar + Nickname -->
+      <!-- Brand + Avatar + @rewave_bs Badge -->
       <div class="flex items-center gap-3 min-w-0">
-        <div id="headerLogoPin" class="w-11 h-11 rounded-2xl bg-[#191233] border border-purple-500/40 p-1 shadow-lg shadow-purple-950/60 shrink-0 flex items-center justify-center"></div>
+        <div id="headerLogoPin" class="w-11 h-11 rounded-2xl bg-[#0c241b] border border-emerald-500/40 p-1 shadow-lg shadow-emerald-950/60 shrink-0 flex items-center justify-center"></div>
 
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-black tracking-tight text-base sm:text-lg bg-gradient-to-r from-white via-purple-100 to-emerald-300 bg-clip-text text-transparent">
-              CREATOR VAULT
+            <span class="font-black tracking-tight text-sm sm:text-base text-emerald-100">
+              rewave vault
             </span>
-            <button id="copyCreatorTagBtn" type="button" title="Скопировать ник rewave"
-              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-amber-400/20 to-emerald-400/20 text-amber-300 border border-amber-400/40 hover:border-amber-300 transition">
-              <span>@rewave</span>
-              <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+
+            <!-- Verified Creator @rewave_bs Copy Pill -->
+            <button id="copyCreatorTagBtn" type="button" title="Скопировать @rewave_bs"
+              class="creator-badge inline-flex items-center gap-2 pl-1.5 pr-2.5 py-0.5 rounded-lg border border-sky-300/40 text-white hover:brightness-110 active:translate-y-0.5 transition">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-sky-950/70 border border-sky-200/40 text-[11px] font-black text-sky-200">
+                C
+              </span>
+              <span class="leading-none text-left">
+                <span class="block text-[8px] font-extrabold tracking-widest uppercase text-sky-100/90">VERIFIED CREATOR</span>
+                <span class="block text-xs font-black tracking-tight text-white">@rewave_bs</span>
+              </span>
+              <svg class="w-3.5 h-3.5 text-sky-100/90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
             </button>
           </div>
 
-          <div id="syncStatus" class="flex items-center gap-1.5 text-xs text-purple-300/70 mt-0.5">
+          <div id="syncStatus" class="flex items-center gap-1.5 text-xs text-emerald-300/70 mt-0.5">
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="syncText">Вход не выполнен</span>
           </div>
         </div>
       </div>
 
-      <!-- Social Links + Actions -->
+      <!-- Socials + Site TG Block + Backup + Actions -->
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- Social Pills -->
-        <div class="flex items-center gap-1.5 bg-[#150f2e] border border-purple-800/50 rounded-xl p-1">
+        <!-- Social Links -->
+        <div class="flex items-center gap-1 bg-[#0b1f17] border border-emerald-800/50 rounded-xl p-1">
           <a href="https://t.me/rewave_bs" target="_blank" rel="noopener noreferrer" title="Telegram: @rewave_bs"
-            class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            class="px-2 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold flex items-center gap-1 transition">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
               <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
             </svg>
-            <span class="hidden sm:inline">TG</span>
+            <span class="hidden xl:inline">TG</span>
           </a>
 
           <a href="https://www.tiktok.com/@rewave_bs" target="_blank" rel="noopener noreferrer" title="TikTok: @rewave_bs"
-            class="px-2.5 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 text-xs font-semibold flex items-center gap-1 transition">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
             </svg>
-            <span class="hidden sm:inline">TT</span>
+            <span class="hidden xl:inline">TT</span>
           </a>
 
           <a href="https://youtube.com/@rewave_bs" target="_blank" rel="noopener noreferrer" title="YouTube: @rewave_bs"
-            class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1 transition">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
             </svg>
-            <span class="hidden sm:inline">YT</span>
+            <span class="hidden xl:inline">YT</span>
           </a>
         </div>
 
-        <button id="openCategoriesBtn" class="px-3 py-2 rounded-xl bg-[#181233] hover:bg-[#231b47] text-purple-100 text-xs sm:text-sm font-medium border border-purple-800/60 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <!-- Separate Site TGK Block -->
+        <a href="https://t.me/rewave_creator" target="_blank" rel="noopener noreferrer" title="ТГК сайта: https://t.me/rewave_creator"
+          class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-bold flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span class="hidden sm:inline">ТГК сайта</span>
+        </a>
+
+        <!-- Backup Export / Import -->
+        <div class="flex items-center gap-1 bg-[#0b1f17] border border-emerald-800/50 rounded-xl p-1">
+          <button id="exportBackupBtn" type="button" title="Скачать резервную копию прогресса (.json)"
+            class="px-2 py-1.5 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="hidden lg:inline">Бэкап</span>
+          </button>
+          <button id="importBackupBtn" type="button" title="Восстановить прогресс из .json файла"
+            class="px-2 py-1.5 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span class="hidden lg:inline">Импорт</span>
+          </button>
+          <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <button id="openCategoriesBtn" class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-800/60 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
           </svg>
           <span class="hidden md:inline">Категории</span>
         </button>
 
-        <button id="openAddBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center gap-1.5">
+        <button id="openAddBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -150,149 +188,180 @@
   </header>
 
   <!-- Main Content -->
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
 
-    <!-- Cosmic Creator Banner -->
-    <section class="cosmic-banner rounded-3xl border border-purple-700/40 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xl shadow-purple-950/40">
-      <div class="flex items-center gap-3.5 relative z-10">
-        <div id="bannerAvatarPin" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#130d29]/90 border-2 border-emerald-400/50 p-1.5 shrink-0 shadow-lg"></div>
+    <!-- Green Creator Banner -->
+    <section class="emerald-banner rounded-2xl sm:rounded-3xl border border-emerald-700/40 p-3.5 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 shadow-2xl shadow-black/40">
+      <div class="flex items-center gap-3 relative z-10">
+        <div id="bannerAvatarPin" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-[#081b14]/90 border-2 border-emerald-400/50 p-1 shrink-0 shadow-lg"></div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
-              Supercell Creator Inventory
+            <span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+              Supercell Creator Vault
             </span>
-            <span class="text-xs text-purple-200/80 font-medium">rewave_bs</span>
+            <span class="text-xs text-emerald-200/80 font-semibold">@rewave_bs</span>
           </div>
-          <h1 class="text-lg sm:text-xl font-extrabold text-white mt-1">Хранилище наград и ваучеров</h1>
-          <p class="text-xs text-purple-200/75 mt-0.5">Вставляй таблицы из Supercell Creators целиком — ссылки, название и срок подтянутся сами.</p>
+          <h1 class="text-base sm:text-xl font-extrabold text-white mt-0.5">Ваучеры и награды rewave</h1>
+          <p class="hidden sm:block text-xs text-emerald-100/75 mt-0.5">Вставляй таблицы из Supercell Creators целиком — ссылки, название и срок подтянутся сами.</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 relative z-10 self-end sm:self-center">
-        <button id="quickPasteTableBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
+        <button id="quickPasteTableBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
-          <span>Вставить таблицу ссылок</span>
+          <span>Вставить таблицу</span>
         </button>
       </div>
     </section>
 
-    <!-- Stats Grid -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-card/95 border border-purple-900/50 rounded-2xl p-4 flex items-center justify-between">
+    <!-- Stats Grid (5 Cards including Burned Unclaimed) -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
         <div>
-          <p class="text-xs text-purple-300/70 font-medium">Всего ссылок</p>
-          <p id="statTotalLinks" class="text-2xl font-extrabold text-white mt-1">0</p>
-          <p id="statPacksSub" class="text-[11px] text-purple-300/50 mt-0.5">в 0 наборах</p>
+          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Всего ссылок</p>
+          <p id="statTotalLinks" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</p>
+          <p id="statPacksSub" class="text-[10px] sm:text-[11px] text-emerald-300/50 mt-0.5">в 0 наборах</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>
         </div>
       </div>
 
-      <div class="bg-card/95 border border-purple-900/50 rounded-2xl p-4 flex items-center justify-between">
+      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
         <div>
-          <p class="text-xs text-purple-300/70 font-medium">Свободные ссылки</p>
-          <p id="statFreeLinks" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
-          <p class="text-[11px] text-emerald-300/60 mt-0.5">готовы к выдаче</p>
+          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Свободные</p>
+          <p id="statFreeLinks" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+          <p class="text-[10px] sm:text-[11px] text-emerald-300/60 mt-0.5">готовы к выдаче</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
       </div>
 
-      <div class="bg-card/95 border border-purple-900/50 rounded-2xl p-4 flex items-center justify-between">
+      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
         <div>
-          <p class="text-xs text-purple-300/70 font-medium">Уже отдано</p>
-          <p id="statClaimedLinks" class="text-2xl font-extrabold text-purple-300 mt-1">0</p>
-          <p class="text-[11px] text-purple-300/50 mt-0.5">активировано / выдано</p>
+          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Отдано</p>
+          <p id="statClaimedLinks" class="text-xl sm:text-2xl font-extrabold text-teal-300 mt-0.5">0</p>
+          <p class="text-[10px] sm:text-[11px] text-emerald-300/50 mt-0.5">выдано зрителям</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/25 flex items-center justify-center text-fuchsia-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-300 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
           </svg>
         </div>
       </div>
 
-      <div class="bg-card/95 border border-purple-900/50 rounded-2xl p-4 flex items-center justify-between">
+      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
         <div>
-          <p class="text-xs text-purple-300/70 font-medium">Скоро сгорят (&lt;3 дн.)</p>
-          <p id="statExpiring" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
-          <p class="text-[11px] text-amber-300/60 mt-0.5">наборов с остатком</p>
+          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Скоро сгорят</p>
+          <p id="statExpiring" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
+          <p class="text-[10px] sm:text-[11px] text-amber-300/60 mt-0.5">паков &lt; 3 дн.</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="col-span-2 sm:col-span-1 bg-card/95 border border-rose-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] sm:text-xs text-rose-200/75 font-medium">Сгорело неразданных</p>
+          <p id="statWastedLinks" class="text-xl sm:text-2xl font-extrabold text-rose-400 mt-0.5">0</p>
+          <p id="statWastedSub" class="text-[10px] sm:text-[11px] text-rose-300/60 mt-0.5">в 0 истекших паках</p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
           </svg>
         </div>
       </div>
     </section>
 
-    <!-- Filters & Search -->
-    <section class="bg-card/95 border border-purple-900/50 rounded-2xl p-4 space-y-3">
-      <div class="relative">
-        <svg class="w-4 h-4 text-purple-300/60 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-        <input id="searchInput" type="text" placeholder="Поиск по названию скина, заметке (кому отдал) или ссылке..."
-          class="w-full bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-purple-300/40 outline-none transition" />
+    <!-- Filters, Search, Auto-claim Toggle & Compact Mode -->
+    <section class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[200px]">
+          <svg class="w-4 h-4 text-emerald-300/60 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="Поиск по названию, заметке (кому отдал) или ссылке..."
+            class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-emerald-200/35 outline-none transition" />
+        </div>
+
+        <!-- Auto-claim on copy toggle -->
+        <label title="Автоматически помечать свободную ссылку отданной при нажатии «Копир. своб.»"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] border border-emerald-800/60 text-xs font-bold text-emerald-100 cursor-pointer select-none transition">
+          <input id="autoClaimToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-400 cursor-pointer" />
+          <span>Авто-отметка при копир.</span>
+        </label>
+
+        <!-- Compact mode toggle -->
+        <button id="toggleCompactBtn" type="button" title="Переключить миниатюрный режим карточек"
+          class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] border border-emerald-800/60 text-xs font-bold text-emerald-200 flex items-center gap-1.5 shrink-0 transition">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span id="compactLabel">Мини-вид</span>
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <select id="filterGame" class="bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-purple-100 outline-none">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <select id="filterGame" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
           <option value="ALL">Все игры</option>
         </select>
 
-        <select id="filterType" class="bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-purple-100 outline-none">
+        <select id="filterType" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
           <option value="ALL">Все типы наград</option>
         </select>
 
-        <select id="sortSelect" class="bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-purple-100 outline-none">
+        <select id="sortSelect" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
           <option value="expiryAsc">Сначала скоро истекающие</option>
           <option value="newest">Сначала новые</option>
           <option value="freeDesc">Больше свободных ссылок</option>
         </select>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <div id="statusTabs" class="flex flex-wrap items-center gap-1.5">
-          <button data-status="ALL" class="status-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Все</button>
-          <button data-status="AVAILABLE" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1f183d] text-purple-200 hover:bg-[#2a2152] transition">Есть свободные</button>
-          <button data-status="COMPLETED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1f183d] text-purple-200 hover:bg-[#2a2152] transition">Все розданы</button>
-          <button data-status="EXPIRED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1f183d] text-purple-200 hover:bg-[#2a2152] transition">Истекшие</button>
+          <button data-status="ALL" class="status-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 text-slate-950 transition">Все</button>
+          <button data-status="AVAILABLE" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Есть свободные</button>
+          <button data-status="COMPLETED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Все розданы</button>
+          <button data-status="EXPIRED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Истекшие</button>
           <button data-status="EXPIRING" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">🔥 Скоро сгорят</button>
         </div>
-        <span id="shownCount" class="text-xs text-purple-300/60">Показано: 0 из 0</span>
+        <span id="shownCount" class="text-xs text-emerald-300/60">Показано: 0 из 0</span>
       </div>
     </section>
 
     <!-- Packs Grid -->
-    <section id="vouchersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-start"></section>
+    <section id="vouchersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start"></section>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden bg-card/90 border border-dashed border-purple-800/70 rounded-3xl p-10 text-center space-y-3">
+    <div id="emptyState" class="hidden bg-card/90 border border-dashed border-emerald-800/70 rounded-3xl p-10 text-center space-y-3">
       <div id="emptyPin" class="w-16 h-16 mx-auto"></div>
       <h3 class="text-base font-bold text-white">Наборов ваучеров пока нет</h3>
-      <p class="text-sm text-purple-200/70 max-w-md mx-auto">
-        Нажми <span class="text-emerald-400 font-semibold">«Добавить пак»</span> или вставь скопированную таблицу прямо из портала Supercell Creators — все ссылки разложатся по полочкам.
+      <p class="text-sm text-emerald-100/70 max-w-md mx-auto">
+        Нажми <span class="text-emerald-400 font-semibold">«Добавить пак»</span> или вставь скопированную таблицу из портала Supercell Creators — все ссылки разложатся по полочкам.
       </p>
     </div>
   </main>
 
   <!-- Add / Edit Pack Modal -->
-  <div id="voucherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
-    <div class="bg-card border border-purple-800/70 rounded-3xl w-full max-w-2xl p-5 sm:p-6 space-y-4 my-auto shadow-2xl">
+  <div id="voucherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-card border border-emerald-800/70 rounded-3xl w-full max-w-2xl p-4 sm:p-6 space-y-4 my-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div id="modalPin" class="w-8 h-8"></div>
           <h2 id="modalTitle" class="text-lg font-extrabold text-white">Новый набор ваучеров</h2>
         </div>
-        <button id="closeVoucherModal" class="p-1.5 rounded-xl text-purple-300 hover:text-white hover:bg-purple-900/50 transition">
+        <button id="closeVoucherModal" class="p-1.5 rounded-xl text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -303,39 +372,39 @@
         <input type="hidden" id="editVoucherId" />
 
         <!-- Smart Bulk Table Parser -->
-        <div class="bg-[#0e0a21] border border-amber-400/35 rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-              <span>⚡ Умная вставка из Supercell Creators (или список ссылок)</span>
+        <div class="bg-[#071811] border border-amber-400/35 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="text-xs font-bold text-amber-300">
+              ⚡ Умное распознавание таблицы / списка ссылок
             </label>
             <button type="button" id="parseBulkBtn" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-              Распознать и добавить
+              Распознать
             </button>
           </div>
           <textarea id="bulkPasteInput" rows="3"
-            placeholder="Вставь сюда таблицу целиком (Title / Link / Is Claimable / Valid until) или просто ссылки с новой строки..."
-            class="w-full bg-[#090712] border border-purple-900/60 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-purple-100 placeholder-purple-300/35 outline-none"></textarea>
+            placeholder="Вставь сюда строки из таблицы Supercell Creators (Title / Link / Is Claimable / Valid until) или ссылки с новой строки..."
+            class="w-full bg-[#050e0a] border border-emerald-900/60 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-emerald-100 placeholder-emerald-200/30 outline-none"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <!-- Left: Image Upload / Ctrl+V -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-semibold text-purple-200">Фото награды (Ctrl+V или файл)</label>
-              <select id="voucherImageFit" class="bg-[#0d091d] border border-purple-900/60 rounded-lg px-2 py-0.5 text-[11px] text-purple-200 outline-none">
+              <label class="text-xs font-semibold text-emerald-100">Фото награды (Ctrl+V или файл)</label>
+              <select id="voucherImageFit" class="bg-[#06130e] border border-emerald-900/60 rounded-lg px-2 py-0.5 text-[11px] text-emerald-100 outline-none">
                 <option value="contain">Вписать целиком</option>
                 <option value="cover">Заполнить кадр</option>
               </select>
             </div>
-            <div id="imageDropZone" class="relative border-2 border-dashed border-purple-800/80 hover:border-emerald-400/70 rounded-2xl p-3 bg-[#0d091d] transition cursor-pointer flex flex-col items-center justify-center min-h-[168px] text-center">
+            <div id="imageDropZone" class="relative border-2 border-dashed border-emerald-800/80 hover:border-emerald-400/70 rounded-2xl p-3 bg-[#06130e] transition cursor-pointer flex flex-col items-center justify-center min-h-[168px] text-center">
               <input id="imageFileInput" type="file" accept="image/*" class="hidden" />
               <img id="imagePreview" src="" alt="Превью" class="hidden max-h-40 rounded-xl object-contain mb-2" />
               <div id="imagePlaceholder" class="space-y-1.5 py-2">
-                <svg class="w-7 h-7 text-purple-300/60 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <svg class="w-7 h-7 text-emerald-300/60 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <p class="text-xs text-purple-200 font-medium">Нажми для выбора или вставь через Ctrl+V</p>
-                <p class="text-[11px] text-purple-300/50">Автоматическое сжатие для быстрой синхронизации</p>
+                <p class="text-xs text-emerald-100 font-medium">Нажми для выбора или вставь через Ctrl+V</p>
+                <p class="text-[11px] text-emerald-200/50">Автоматическое сжатие для быстрой синхронизации</p>
               </div>
               <button type="button" id="clearImageBtn" class="hidden mt-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-medium">
                 Удалить фото
@@ -346,26 +415,35 @@
           <!-- Right: Pack Metadata -->
           <div class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-purple-200 mb-1">Название награды *</label>
+              <label class="block text-xs font-semibold text-emerald-100 mb-1">Название награды *</label>
               <input id="voucherTitle" type="text" required placeholder="Например: Mariano Kit"
-                class="w-full bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+                class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold text-purple-200 mb-1">Игра</label>
-                <select id="voucherGame" class="w-full bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none"></select>
+                <label class="block text-xs font-semibold text-emerald-100 mb-1">Игра</label>
+                <select id="voucherGame" class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none"></select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-purple-200 mb-1">Тип награды</label>
-                <select id="voucherType" class="w-full bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none"></select>
+                <label class="block text-xs font-semibold text-emerald-100 mb-1">Тип награды</label>
+                <select id="voucherType" class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none"></select>
               </div>
             </div>
 
+            <!-- Quick Custom Type Inline -->
+            <div class="flex gap-1.5">
+              <input id="quickCustomTypeInput" type="text" placeholder="Свой тип (например: Сундуки)"
+                class="flex-1 min-w-0 bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-emerald-200/35 outline-none" />
+              <button type="button" id="quickAddTypeBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-xs font-bold shrink-0 transition">
+                Добавить тип
+              </button>
+            </div>
+
             <div>
-              <label class="block text-xs font-semibold text-purple-200 mb-1">Общий срок действия до *</label>
+              <label class="block text-xs font-semibold text-emerald-100 mb-1">Общий срок действия до *</label>
               <input id="voucherExpiry" type="datetime-local" required
-                class="w-full bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+                class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
             </div>
           </div>
         </div>
@@ -373,29 +451,29 @@
         <!-- Links Builder List -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-purple-200">Ссылки в наборе (<span id="modalLinksCount">0</span>)</label>
+            <label class="text-xs font-bold text-emerald-100">Ссылки в наборе (<span id="modalLinksCount">0</span>)</label>
             <button type="button" id="addSingleLinkRowBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1 transition">
               <span>+ Добавить ссылку</span>
             </button>
           </div>
 
-          <div id="modalLinksList" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+          <div id="modalLinksList" class="max-h-52 overflow-y-auto space-y-2 pr-1"></div>
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2 border-t border-purple-900/50">
-          <button type="button" id="cancelVoucherBtn" class="px-4 py-2 rounded-xl bg-[#1f183d] hover:bg-[#2a2152] text-purple-200 text-sm font-medium transition">Отмена</button>
-          <button type="submit" id="saveVoucherBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-sm font-extrabold transition">Сохранить набор</button>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-emerald-900/50">
+          <button type="button" id="cancelVoucherBtn" class="px-4 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-200 text-sm font-medium transition">Отмена</button>
+          <button type="submit" id="saveVoucherBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-slate-950 text-sm font-extrabold transition">Сохранить набор</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Categories Manager Modal -->
+  <!-- Categories & Note Templates Manager Modal -->
   <div id="categoriesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
-    <div class="bg-card border border-purple-800/70 rounded-3xl w-full max-w-xl p-5 sm:p-6 space-y-5 my-auto shadow-2xl">
+    <div class="bg-card border border-emerald-800/70 rounded-3xl w-full max-w-xl p-5 sm:p-6 space-y-5 my-auto shadow-2xl">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-white">Управление категориями</h2>
-        <button id="closeCategoriesModal" class="p-1.5 rounded-xl text-purple-300 hover:text-white hover:bg-purple-900/50 transition">
+        <h2 class="text-lg font-extrabold text-white">Категории и шаблоны заметок</h2>
+        <button id="closeCategoriesModal" class="p-1.5 rounded-xl text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -403,69 +481,85 @@
       </div>
 
       <div class="space-y-2.5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300/70">Игры Supercell</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-200/70">Игры Supercell</h3>
         <div class="flex gap-2">
           <input id="newGameInput" type="text" placeholder="Новая игра..."
-            class="flex-1 bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
-          <button id="addGameBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Добавить</button>
+            class="flex-1 bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          <button id="addGameBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-sm font-bold transition">Добавить</button>
         </div>
         <div id="gamesList" class="flex flex-wrap gap-2 pt-1"></div>
       </div>
 
-      <hr class="border-purple-900/50" />
+      <hr class="border-emerald-900/50" />
 
       <div class="space-y-2.5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300/70">Типы наград</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-200/70">Типы наград</h3>
         <div class="flex gap-2">
-          <input id="newTypeInput" type="text" placeholder="Новый тип награды..."
-            class="flex-1 bg-[#0d091d] border border-purple-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
-          <button id="addTypeBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">Добавить</button>
+          <input id="newTypeInput" type="text" placeholder="Например: Сундуки..."
+            class="flex-1 bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          <button id="addTypeBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-sm font-bold transition">Добавить тип</button>
         </div>
         <div id="typesList" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <hr class="border-emerald-900/50" />
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-200/70">Быстрые шаблоны заметок (в 1 клик)</h3>
+        <div class="flex gap-2">
+          <input id="newNoteTplInput" type="text" placeholder="Например: стрим / конкурс ТГ..."
+            class="flex-1 bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          <button id="addNoteTplBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-sm font-bold transition">Добавить</button>
+        </div>
+        <div id="noteTemplatesList" class="flex flex-wrap gap-2 pt-1"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-[#1f1740] border border-emerald-400/50 text-white text-sm font-semibold shadow-2xl"></div>
+  <!-- Toast with optional Undo button -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-2.5 rounded-xl bg-[#0e291e] border border-emerald-400/50 text-white text-sm font-semibold shadow-2xl">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+      Отменить
+    </button>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Custom Rewave Pins (Clean SVG without watermarks)
     const PIN_HAPPY_SVG = `
       <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 54C24 33 41 18 62 18C83 18 98 33 98 54V66H24V54Z" fill="#E11D8F" stroke="#090712" stroke-width="5"/>
-        <path d="M64 19L55 32L63 38L57 47" stroke="#090712" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="13" y="48" width="13" height="24" rx="5" fill="#D946EF" stroke="#090712" stroke-width="4.5"/>
-        <rect x="94" y="48" width="13" height="24" rx="5" fill="#D946EF" stroke="#090712" stroke-width="4.5"/>
-        <circle cx="20" cy="74" r="5" fill="#FACC15" stroke="#090712" stroke-width="3.5"/>
-        <circle cx="100" cy="74" r="5" fill="#FACC15" stroke="#090712" stroke-width="3.5"/>
-        <rect x="27" y="38" width="66" height="44" rx="12" fill="#1E6B52" stroke="#090712" stroke-width="5"/>
-        <path d="M40 58C43 52 49 52 52 58" stroke="#090712" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M68 58C71 52 77 52 80 58" stroke="#090712" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M54 45V51M60 44V51M66 45V51" stroke="#090712" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M22 86C22 71 39 64 60 64C81 64 98 71 98 86L88 99L77 92L66 101L55 92L44 101L33 92L24 98L22 86Z" fill="#D8B4FE" stroke="#090712" stroke-width="5" stroke-linejoin="round"/>
-        <rect x="43" y="72" width="34" height="17" rx="8.5" fill="#FFFFFF" stroke="#090712" stroke-width="4"/>
-        <path d="M53 73V88M60 73V88M67 73V88" stroke="#090712" stroke-width="3"/>
+        <path d="M24 54C24 33 41 18 62 18C83 18 98 33 98 54V66H24V54Z" fill="#10B981" stroke="#05110D" stroke-width="5"/>
+        <path d="M64 19L55 32L63 38L57 47" stroke="#05110D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="13" y="48" width="13" height="24" rx="5" fill="#059669" stroke="#05110D" stroke-width="4.5"/>
+        <rect x="94" y="48" width="13" height="24" rx="5" fill="#059669" stroke="#05110D" stroke-width="4.5"/>
+        <circle cx="20" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
+        <circle cx="100" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
+        <rect x="27" y="38" width="66" height="44" rx="12" fill="#064E3B" stroke="#05110D" stroke-width="5"/>
+        <path d="M40 58C43 52 49 52 52 58" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M68 58C71 52 77 52 80 58" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M54 45V51M60 44V51M66 45V51" stroke="#05110D" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M22 86C22 71 39 64 60 64C81 64 98 71 98 86L88 99L77 92L66 101L55 92L44 101L33 92L24 98L22 86Z" fill="#A7F3D0" stroke="#05110D" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="43" y="72" width="34" height="17" rx="8.5" fill="#FFFFFF" stroke="#05110D" stroke-width="4"/>
+        <path d="M53 73V88M60 73V88M67 73V88" stroke="#05110D" stroke-width="3"/>
       </svg>`;
 
     const PIN_CHILL_SVG = `
       <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M26 54C26 33 42 18 62 18C82 18 96 33 96 54V66H26V54Z" fill="#E11D8F" stroke="#090712" stroke-width="5"/>
-        <path d="M74 21L64 33L71 39L65 47" stroke="#090712" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="15" y="48" width="13" height="24" rx="5" fill="#D946EF" stroke="#090712" stroke-width="4.5"/>
-        <rect x="92" y="48" width="13" height="24" rx="5" fill="#D946EF" stroke="#090712" stroke-width="4.5"/>
-        <circle cx="22" cy="74" r="5" fill="#FACC15" stroke="#090712" stroke-width="3.5"/>
-        <circle cx="98" cy="74" r="5" fill="#FACC15" stroke="#090712" stroke-width="3.5"/>
-        <rect x="29" y="38" width="62" height="44" rx="12" fill="#1E6B52" stroke="#090712" stroke-width="5"/>
-        <path d="M40 57C43 62 49 62 52 57" stroke="#090712" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M68 57C71 62 77 62 80 57" stroke="#090712" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M54 45V51M60 44V51M66 45V51" stroke="#090712" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M24 86C24 71 40 64 60 64C80 64 96 71 96 86L87 99L76 92L65 101L55 92L44 101L34 92L25 98L24 86Z" fill="#D8B4FE" stroke="#090712" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M51 77C55 82 65 82 69 77" stroke="#090712" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M26 54C26 33 42 18 62 18C82 18 96 33 96 54V66H26V54Z" fill="#34D399" stroke="#05110D" stroke-width="5"/>
+        <path d="M74 21L64 33L71 39L65 47" stroke="#05110D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="15" y="48" width="13" height="24" rx="5" fill="#10B981" stroke="#05110D" stroke-width="4.5"/>
+        <rect x="92" y="48" width="13" height="24" rx="5" fill="#10B981" stroke="#05110D" stroke-width="4.5"/>
+        <circle cx="22" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
+        <circle cx="98" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
+        <rect x="29" y="38" width="62" height="44" rx="12" fill="#064E3B" stroke="#05110D" stroke-width="5"/>
+        <path d="M40 57C43 62 49 62 52 57" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M68 57C71 62 77 62 80 57" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M54 45V51M60 44V51M66 45V51" stroke="#05110D" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M24 86C24 71 40 64 60 64C80 64 96 71 96 86L87 99L76 92L65 101L55 92L44 101L34 92L25 98L24 86Z" fill="#A7F3D0" stroke="#05110D" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M51 77C55 82 65 82 69 77" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
       </svg>`;
 
     document.getElementById("headerLogoPin").innerHTML = PIN_HAPPY_SVG;
@@ -475,8 +569,7 @@
     document.getElementById("emptyPin").innerHTML = PIN_CHILL_SVG;
     document.getElementById("modalPin").innerHTML = PIN_HAPPY_SVG;
 
-    // Dynamic PWA Manifest & Apple Touch Icon so mobile home screen shortcut works cleanly
-    (function setupMobileShortcut() {
+    (function setupIcons() {
       try {
         const svgBlob = new Blob([PIN_HAPPY_SVG], { type: "image/svg+xml" });
         const svgUrl = URL.createObjectURL(svgBlob);
@@ -486,10 +579,16 @@
           canvas.width = 512;
           canvas.height = 512;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#16112b";
+          ctx.fillStyle = "#0d2018";
           ctx.fillRect(0, 0, 512, 512);
           ctx.drawImage(img, 36, 36, 440, 440);
           const pngDataUrl = canvas.toDataURL("image/png");
+
+          const fav = document.getElementById("faviconLink");
+          if (fav) {
+            fav.type = "image/png";
+            fav.href = pngDataUrl;
+          }
 
           const appleIcon = document.createElement("link");
           appleIcon.rel = "apple-touch-icon";
@@ -497,13 +596,13 @@
           document.head.appendChild(appleIcon);
 
           const manifest = {
-            name: "Rewave Creator Vault",
-            short_name: "Rewave Vault",
+            name: "rewave Creator Vault",
+            short_name: "rewave",
             start_url: window.location.href,
             scope: window.location.origin + window.location.pathname,
             display: "standalone",
-            background_color: "#090712",
-            theme_color: "#0d0a1a",
+            background_color: "#050e0a",
+            theme_color: "#06140f",
             icons: [{ src: pngDataUrl, sizes: "512x512", type: "image/png" }]
           };
           const manBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
@@ -533,20 +632,30 @@
     const provider = new GoogleAuthProvider();
 
     const DEFAULT_GAMES = ["Brawl Stars", "Clash Royale", "Clash of Clans", "Squad Busters", "Hay Day", "Boom Beach"];
-    const DEFAULT_TYPES = ["Пин", "Спрей", "Иконка", "Скин", "БП", "Стар дропы"];
+    const DEFAULT_TYPES = ["Другое", "Пин", "Спрей", "Иконка", "Скин", "БП", "Стар дропы"];
+    const DEFAULT_NOTE_TEMPLATES = ["розыгрыш ТГ", "конкурс ТТ", "актив Ютуб", "раздача"];
 
-    const LOCAL_VOUCHERS_KEY = "sc_vault_packs_v2";
-    const LOCAL_CATS_KEY = "sc_vault_cats_v2";
+    const LOCAL_VOUCHERS_KEY = "sc_vault_packs_v3";
+    const LOCAL_CATS_KEY = "sc_vault_cats_v3";
+    const LOCAL_COMPACT_KEY = "sc_vault_compact_v1";
+    const LOCAL_AUTOCLAIM_KEY = "sc_vault_autoclaim_v1";
 
     let currentUser = null;
     let packs = [];
-    let categories = { games: [...DEFAULT_GAMES], types: [...DEFAULT_TYPES] };
+    let categories = {
+      games: [...DEFAULT_GAMES],
+      types: [...DEFAULT_TYPES],
+      noteTemplates: [...DEFAULT_NOTE_TEMPLATES]
+    };
     let currentStatusFilter = "ALL";
+    let compactMode = false;
+    let autoClaimOnCopy = true;
     let currentImageData = "";
     let modalLinks = [];
     let expandedPacks = new Set();
     let unsubPacks = null;
     let unsubCats = null;
+    let lastUndoHandler = null;
 
     // Elements
     const authArea = document.getElementById("authArea");
@@ -560,6 +669,7 @@
     const filterType = document.getElementById("filterType");
     const sortSelect = document.getElementById("sortSelect");
     const searchInput = document.getElementById("searchInput");
+    const autoClaimToggle = document.getElementById("autoClaimToggle");
 
     const voucherModal = document.getElementById("voucherModal");
     const modalTitle = document.getElementById("modalTitle");
@@ -568,6 +678,7 @@
     const voucherTitle = document.getElementById("voucherTitle");
     const voucherGame = document.getElementById("voucherGame");
     const voucherType = document.getElementById("voucherType");
+    const quickCustomTypeInput = document.getElementById("quickCustomTypeInput");
     const voucherExpiry = document.getElementById("voucherExpiry");
     const voucherImageFit = document.getElementById("voucherImageFit");
     const bulkPasteInput = document.getElementById("bulkPasteInput");
@@ -583,25 +694,48 @@
     const categoriesModal = document.getElementById("categoriesModal");
     const gamesList = document.getElementById("gamesList");
     const typesList = document.getElementById("typesList");
+    const noteTemplatesList = document.getElementById("noteTemplatesList");
     const newGameInput = document.getElementById("newGameInput");
     const newTypeInput = document.getElementById("newTypeInput");
+    const newNoteTplInput = document.getElementById("newNoteTplInput");
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.remove("hidden");
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toastText");
+    const toastUndoBtn = document.getElementById("toastUndoBtn");
+
+    function showToast(msg, undoFn = null) {
+      toastTextEl.textContent = msg;
+      lastUndoHandler = undoFn;
+      if (undoFn) toastUndoBtn.classList.remove("hidden");
+      else toastUndoBtn.classList.add("hidden");
+
+      toastEl.classList.remove("hidden");
+      toastEl.classList.add("flex");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.add("hidden"), 2400);
+      showToast._t = setTimeout(() => {
+        toastEl.classList.add("hidden");
+        toastEl.classList.remove("flex");
+        lastUndoHandler = null;
+      }, undoFn ? 4200 : 2400);
     }
+
+    toastUndoBtn.addEventListener("click", async () => {
+      if (typeof lastUndoHandler === "function") {
+        const fn = lastUndoHandler;
+        lastUndoHandler = null;
+        toastEl.classList.add("hidden");
+        toastEl.classList.remove("flex");
+        await fn();
+      }
+    });
 
     document.getElementById("copyCreatorTagBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText("rewave");
-        showToast("Ник rewave скопирован");
+        await navigator.clipboard.writeText("@rewave_bs");
+        showToast("@rewave_bs скопирован");
       } catch {}
     });
 
-    // Normalize legacy single-link items into pack format automatically
     function normalizePack(raw) {
       if (Array.isArray(raw.links)) {
         return {
@@ -619,7 +753,7 @@
         id: raw.id,
         title: raw.title || "Награда",
         game: raw.game || "Brawl Stars",
-        type: raw.type || "Скин",
+        type: raw.type || "Другое",
         expiresAt: raw.expiresAt || new Date().toISOString(),
         image: raw.image || "",
         imageFit: "contain",
@@ -636,6 +770,13 @@
 
     function loadLocalData() {
       try {
+        compactMode = localStorage.getItem(LOCAL_COMPACT_KEY) === "1";
+        updateCompactButton();
+
+        const savedAutoClaim = localStorage.getItem(LOCAL_AUTOCLAIM_KEY);
+        autoClaimOnCopy = savedAutoClaim === null ? true : savedAutoClaim === "1";
+        autoClaimToggle.checked = autoClaimOnCopy;
+
         const v = localStorage.getItem(LOCAL_VOUCHERS_KEY);
         if (v) packs = JSON.parse(v).map(normalizePack);
         const c = localStorage.getItem(LOCAL_CATS_KEY);
@@ -643,8 +784,12 @@
           const parsed = JSON.parse(c);
           categories = {
             games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : [...DEFAULT_GAMES],
-            types: Array.isArray(parsed.types) && parsed.types.length ? parsed.types : [...DEFAULT_TYPES]
+            types: Array.isArray(parsed.types) && parsed.types.length ? parsed.types : [...DEFAULT_TYPES],
+            noteTemplates: Array.isArray(parsed.noteTemplates) && parsed.noteTemplates.length ? parsed.noteTemplates : [...DEFAULT_NOTE_TEMPLATES]
           };
+        }
+        if (!categories.types.includes("Другое")) {
+          categories.types.unshift("Другое");
         }
       } catch (e) {}
     }
@@ -655,6 +800,92 @@
         localStorage.setItem(LOCAL_CATS_KEY, JSON.stringify(categories));
       } catch (e) {}
     }
+
+    autoClaimToggle.addEventListener("change", () => {
+      autoClaimOnCopy = autoClaimToggle.checked;
+      localStorage.setItem(LOCAL_AUTOCLAIM_KEY, autoClaimOnCopy ? "1" : "0");
+      renderPacks();
+      showToast(autoClaimOnCopy ? "Авто-отметка при копировании включена" : "Только копирование без отметки");
+    });
+
+    function updateCompactButton() {
+      const lbl = document.getElementById("compactLabel");
+      if (lbl) lbl.textContent = compactMode ? "Обычный вид" : "Мини-вид";
+    }
+
+    document.getElementById("toggleCompactBtn").addEventListener("click", () => {
+      compactMode = !compactMode;
+      localStorage.setItem(LOCAL_COMPACT_KEY, compactMode ? "1" : "0");
+      updateCompactButton();
+      renderPacks();
+    });
+
+    // Backup Export & Import (.json)
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const backupPayload = {
+        app: "rewave_creator_vault",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        categories,
+        packs
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `rewave-vault-backup-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Резервная копия скачана");
+    });
+
+    const importBackupInput = document.getElementById("importBackupInput");
+    document.getElementById("importBackupBtn").addEventListener("click", () => {
+      importBackupInput.click();
+    });
+
+    importBackupInput.addEventListener("change", async () => {
+      const file = importBackupInput.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !Array.isArray(parsed.packs)) {
+          showToast("Неверный формат файла бэкапа");
+          return;
+        }
+        const restoredPacks = parsed.packs.map(normalizePack);
+        if (parsed.categories) {
+          categories = {
+            games: Array.isArray(parsed.categories.games) && parsed.categories.games.length ? parsed.categories.games : categories.games,
+            types: Array.isArray(parsed.categories.types) && parsed.categories.types.length ? parsed.categories.types : categories.types,
+            noteTemplates: Array.isArray(parsed.categories.noteTemplates) && parsed.categories.noteTemplates.length ? parsed.categories.noteTemplates : categories.noteTemplates
+          };
+          if (!categories.types.includes("Другое")) categories.types.unshift("Другое");
+          await saveCategories();
+        }
+
+        if (currentUser) {
+          setSyncState("sync", "Восстановление...");
+          for (const p of restoredPacks) {
+            await setDoc(doc(db, "users", currentUser.uid, "vouchers", p.id), p);
+          }
+        } else {
+          packs = restoredPacks;
+          saveLocalData();
+          updateStats();
+          renderPacks();
+        }
+        showToast(`Восстановлено наборов: ${restoredPacks.length}`);
+      } catch (err) {
+        showToast("Ошибка чтения файла бэкапа");
+      } finally {
+        importBackupInput.value = "";
+      }
+    });
 
     function setSyncState(mode, text) {
       syncText.textContent = text;
@@ -670,13 +901,13 @@
         authArea.innerHTML = `
           <div class="flex items-center gap-2">
             <img src="${user.photoURL || ''}" alt="" class="w-8 h-8 rounded-full border border-emerald-400/50 object-cover ${user.photoURL ? '' : 'hidden'}" />
-            <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-[#181233] hover:bg-[#231b47] text-purple-200 text-xs font-semibold border border-purple-800/60 transition">Выйти</button>
+            <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-200 text-xs font-semibold border border-emerald-800/60 transition">Выйти</button>
           </div>
         `;
         document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
       } else {
         authArea.innerHTML = `
-          <button id="googleLoginBtn" class="px-3 py-2 rounded-xl bg-white hover:bg-purple-50 text-slate-950 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow">
+          <button id="googleLoginBtn" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-950 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow">
             <svg class="w-4 h-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
@@ -708,8 +939,10 @@
           const data = snap.data();
           categories = {
             games: Array.isArray(data.games) && data.games.length ? data.games : [...DEFAULT_GAMES],
-            types: Array.isArray(data.types) && data.types.length ? data.types : [...DEFAULT_TYPES]
+            types: Array.isArray(data.types) && data.types.length ? data.types : [...DEFAULT_TYPES],
+            noteTemplates: Array.isArray(data.noteTemplates) && data.noteTemplates.length ? data.noteTemplates : [...DEFAULT_NOTE_TEMPLATES]
           };
+          if (!categories.types.includes("Другое")) categories.types.unshift("Другое");
           saveLocalData();
           populateCategorySelects();
           renderCategoriesManager();
@@ -768,16 +1001,23 @@
 
     function renderCategoriesManager() {
       gamesList.innerHTML = categories.games.map(g => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1f183d] border border-purple-800/60 text-xs font-semibold text-purple-100">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0e241b] border border-emerald-800/60 text-xs font-semibold text-emerald-100">
           ${escapeHtml(g)}
-          <button type="button" data-remove-game="${escapeHtml(g)}" class="text-purple-400 hover:text-rose-400">×</button>
+          <button type="button" data-remove-game="${escapeHtml(g)}" class="text-emerald-300/70 hover:text-rose-400">×</button>
         </span>
       `).join("");
 
       typesList.innerHTML = categories.types.map(t => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1f183d] border border-purple-800/60 text-xs font-semibold text-purple-100">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0e241b] border border-emerald-800/60 text-xs font-semibold text-emerald-100">
           ${escapeHtml(t)}
-          <button type="button" data-remove-type="${escapeHtml(t)}" class="text-purple-400 hover:text-rose-400">×</button>
+          ${t !== "Другое" ? `<button type="button" data-remove-type="${escapeHtml(t)}" class="text-emerald-300/70 hover:text-rose-400">×</button>` : ""}
+        </span>
+      `).join("");
+
+      noteTemplatesList.innerHTML = categories.noteTemplates.map(tpl => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0e241b] border border-emerald-800/60 text-xs font-semibold text-emerald-100">
+          ${escapeHtml(tpl)}
+          <button type="button" data-remove-tpl="${escapeHtml(tpl)}" class="text-emerald-300/70 hover:text-rose-400">×</button>
         </span>
       `).join("");
     }
@@ -792,6 +1032,19 @@
       }
     }
 
+    async function addRewardType(rawVal, selectAfter = false) {
+      const val = (rawVal || "").trim();
+      if (!val) return;
+      if (!categories.types.includes(val)) {
+        categories.types.push(val);
+        await saveCategories();
+      }
+      if (selectAfter) {
+        voucherType.value = val;
+      }
+      showToast(`Тип «${val}» добавлен`);
+    }
+
     document.getElementById("addGameBtn").addEventListener("click", async () => {
       const val = newGameInput.value.trim();
       if (!val || categories.games.includes(val)) return;
@@ -802,12 +1055,22 @@
     });
 
     document.getElementById("addTypeBtn").addEventListener("click", async () => {
-      const val = newTypeInput.value.trim();
-      if (!val || categories.types.includes(val)) return;
-      categories.types.push(val);
+      await addRewardType(newTypeInput.value, false);
       newTypeInput.value = "";
+    });
+
+    document.getElementById("quickAddTypeBtn").addEventListener("click", async () => {
+      await addRewardType(quickCustomTypeInput.value, true);
+      quickCustomTypeInput.value = "";
+    });
+
+    document.getElementById("addNoteTplBtn").addEventListener("click", async () => {
+      const val = newNoteTplInput.value.trim();
+      if (!val || categories.noteTemplates.includes(val)) return;
+      categories.noteTemplates.push(val);
+      newNoteTplInput.value = "";
       await saveCategories();
-      showToast("Тип награды добавлен");
+      showToast("Шаблон заметки добавлен");
     });
 
     gamesList.addEventListener("click", async (e) => {
@@ -819,8 +1082,15 @@
 
     typesList.addEventListener("click", async (e) => {
       const type = e.target.getAttribute("data-remove-type");
-      if (!type || categories.types.length <= 1) return;
+      if (!type || type === "Другое" || categories.types.length <= 1) return;
       categories.types = categories.types.filter(t => t !== type);
+      await saveCategories();
+    });
+
+    noteTemplatesList.addEventListener("click", async (e) => {
+      const tpl = e.target.getAttribute("data-remove-tpl");
+      if (!tpl) return;
+      categories.noteTemplates = categories.noteTemplates.filter(t => t !== tpl);
       await saveCategories();
     });
 
@@ -864,14 +1134,23 @@
       let totalLinks = 0;
       let freeLinks = 0;
       let claimedLinks = 0;
+      let wastedLinks = 0;
+      let wastedPacksCount = 0;
 
       packs.forEach(p => {
         const total = p.links.length;
         const claimed = p.links.filter(l => l.claimed).length;
+        const unclaimed = total - claimed;
         totalLinks += total;
         claimedLinks += claimed;
-        if (!isPackExpired(p)) {
-          freeLinks += (total - claimed);
+
+        if (isPackExpired(p)) {
+          if (unclaimed > 0) {
+            wastedLinks += unclaimed;
+            wastedPacksCount++;
+          }
+        } else {
+          freeLinks += unclaimed;
         }
       });
 
@@ -880,6 +1159,8 @@
       document.getElementById("statFreeLinks").textContent = freeLinks;
       document.getElementById("statClaimedLinks").textContent = claimedLinks;
       document.getElementById("statExpiring").textContent = packs.filter(isPackExpiringSoon).length;
+      document.getElementById("statWastedLinks").textContent = wastedLinks;
+      document.getElementById("statWastedSub").textContent = `в ${wastedPacksCount} истекших паках`;
     }
 
     function renderPacks() {
@@ -923,6 +1204,9 @@
       });
 
       shownCount.textContent = `Показано: ${list.length} из ${packs.length}`;
+      vouchersGrid.className = compactMode
+        ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 items-start"
+        : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start";
 
       if (list.length === 0) {
         vouchersGrid.innerHTML = "";
@@ -939,7 +1223,6 @@
         const cd = formatCountdown(p.expiresAt);
         const isExpanded = expandedPacks.has(p.id);
 
-        // Unclaimed on top, claimed moved to bottom
         const orderedLinks = [
           ...p.links.filter(l => !l.claimed),
           ...p.links.filter(l => l.claimed)
@@ -948,7 +1231,7 @@
         const counterBadgeClass = expired
           ? "bg-rose-500/20 text-rose-300 border-rose-500/35"
           : free === 0
-          ? "bg-purple-500/20 text-purple-300 border-purple-500/35"
+          ? "bg-slate-700/40 text-slate-300 border-slate-600/50"
           : "bg-emerald-500/20 text-emerald-300 border-emerald-500/35";
 
         const timerColor = cd.level === "expired"
@@ -957,42 +1240,94 @@
           ? "text-rose-400 font-bold"
           : cd.level === "soon"
           ? "text-amber-400 font-bold"
-          : "text-purple-200/80";
+          : "text-emerald-100/80";
 
-        const fitClass = p.imageFit === "cover" ? "object-cover" : "object-contain p-2";
+        const fitClass = p.imageFit === "cover" ? "object-cover" : "object-contain p-1.5";
+        const copyBtnText = autoClaimOnCopy ? "Копир. и отдать" : "Копировать своб.";
+        const copyBtnMiniText = autoClaimOnCopy ? "Копир.+отдать" : "Копир. своб.";
+
+        const wastedBannerHtml = (expired && free > 0)
+          ? `<div class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[11px] font-bold flex items-center justify-between">
+               <span>🔥 Сгорело неразданных ссылок:</span>
+               <span>${free} из ${total}</span>
+             </div>`
+          : "";
+
+        if (compactMode) {
+          return `
+            <article class="bg-card/95 hover:bg-cardHover border border-emerald-900/60 rounded-2xl p-3 space-y-2.5 shadow-lg shadow-black/30">
+              <div class="flex items-center gap-2.5">
+                <div class="w-12 h-12 rounded-xl bg-[#071811] border border-emerald-900/60 flex items-center justify-center overflow-hidden shrink-0">
+                  ${p.image
+                    ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fitClass}" />`
+                    : `<div class="w-8 h-8 opacity-65">${PIN_CHILL_SVG}</div>`
+                  }
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <h3 class="text-sm font-extrabold text-white truncate">${escapeHtml(p.title)}</h3>
+                    <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border shrink-0 ${counterBadgeClass}">${claimed}/${total}</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] mt-0.5 gap-2">
+                    <span class="text-emerald-300/70 truncate">${escapeHtml(p.game || "")} • ${escapeHtml(p.type || "")}</span>
+                    <span class="${timerColor} shrink-0">${expired && free > 0 ? `Сгорело: ${free}` : cd.label}</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-0.5 shrink-0">
+                  <button type="button" data-edit="${p.id}" class="p-1 rounded text-emerald-300/70 hover:text-white" title="Изменить">✎</button>
+                  <button type="button" data-delete="${p.id}" class="p-1 rounded text-emerald-300/70 hover:text-rose-400" title="Удалить">×</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-copy-next="${p.id}" ${free === 0 || expired ? "disabled" : ""}
+                  class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition ${
+                    free === 0 || expired
+                      ? "bg-slate-800/60 text-slate-500 cursor-not-allowed"
+                      : "bg-emerald-400 hover:bg-emerald-300 text-slate-950"
+                  }">
+                  ${copyBtnMiniText}
+                </button>
+                <button type="button" data-toggle-expand="${p.id}"
+                  class="px-2 py-1.5 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 border border-emerald-800/60 text-[11px] font-bold transition">
+                  ${isExpanded ? "Скрыть" : `Список (${total})`}
+                </button>
+              </div>
+
+              ${renderExpandedLinksHtml(p, orderedLinks, isExpanded)}
+            </article>
+          `;
+        }
 
         return `
-          <article class="bg-card/95 hover:bg-cardHover border border-purple-900/60 rounded-3xl overflow-hidden flex flex-col justify-between transition shadow-xl shadow-black/35">
+          <article class="bg-card/95 hover:bg-cardHover border border-emerald-900/60 rounded-3xl overflow-hidden flex flex-col justify-between transition shadow-xl shadow-black/35">
             <div>
-              <!-- Large Reward Art -->
-              <div class="relative w-full h-52 bg-gradient-to-b from-[#1e1542] via-[#130d2b] to-[#0e0a21] border-b border-purple-900/50 flex items-center justify-center overflow-hidden">
+              <div class="relative w-full h-48 sm:h-52 bg-gradient-to-b from-[#0f2c20] via-[#091c15] to-[#06130e] border-b border-emerald-900/50 flex items-center justify-center overflow-hidden">
                 ${p.image ? `
                   <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fitClass}" />
                 ` : `
-                  <div class="flex flex-col items-center gap-1 text-purple-300/40 text-xs">
+                  <div class="flex flex-col items-center gap-1 text-emerald-300/40 text-xs">
                     <div class="w-12 h-12 opacity-60">${PIN_CHILL_SVG}</div>
                     <span>Без скриншота</span>
                   </div>
                 `}
 
-                <!-- Game & Type Badges -->
                 <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#0b0818]/85 backdrop-blur-md text-emerald-300 border border-emerald-400/30">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#05110d]/85 backdrop-blur-md text-emerald-300 border border-emerald-400/30">
                     ${escapeHtml(p.game || "Brawl Stars")}
                   </span>
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0b0818]/85 backdrop-blur-md text-purple-200 border border-purple-500/30">
-                    ${escapeHtml(p.type || "Награда")}
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#05110d]/85 backdrop-blur-md text-emerald-100 border border-emerald-700/40">
+                    ${escapeHtml(p.type || "Другое")}
                   </span>
                 </div>
 
-                <!-- Edit / Delete Top Right -->
-                <div class="absolute top-3 right-3 flex items-center gap-1 bg-[#0b0818]/80 backdrop-blur-md p-1 rounded-xl border border-purple-800/50">
-                  <button type="button" data-edit="${p.id}" class="p-1.5 rounded-lg text-purple-200 hover:text-white hover:bg-purple-800/60 transition" title="Редактировать набор">
+                <div class="absolute top-3 right-3 flex items-center gap-1 bg-[#05110d]/85 backdrop-blur-md p-1 rounded-xl border border-emerald-800/50">
+                  <button type="button" data-edit="${p.id}" class="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-800/60 transition" title="Редактировать набор">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
                   </button>
-                  <button type="button" data-delete="${p.id}" class="p-1.5 rounded-lg text-purple-300 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Удалить набор">
+                  <button type="button" data-delete="${p.id}" class="p-1.5 rounded-lg text-emerald-200 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Удалить набор">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
@@ -1000,7 +1335,6 @@
                 </div>
               </div>
 
-              <!-- Title + Claimed Counter -->
               <div class="p-4 space-y-3">
                 <div class="flex items-start justify-between gap-2.5">
                   <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">${escapeHtml(p.title)}</h3>
@@ -1009,28 +1343,28 @@
                   </span>
                 </div>
 
-                <!-- Expiry Row -->
-                <div class="flex items-center justify-between text-xs bg-[#0e0a21] border border-purple-900/50 rounded-xl px-3 py-2">
-                  <span class="text-purple-300/70">До: <span class="text-purple-100 font-medium">${formatDateReadable(p.expiresAt)}</span></span>
+                ${wastedBannerHtml}
+
+                <div class="flex items-center justify-between text-xs bg-[#071811] border border-emerald-900/50 rounded-xl px-3 py-2">
+                  <span class="text-emerald-200/70">До: <span class="text-emerald-50 font-medium">${formatDateReadable(p.expiresAt)}</span></span>
                   <span class="${timerColor}">${cd.label}</span>
                 </div>
 
-                <!-- Primary Action Buttons: Copy Next Free + Expand Links -->
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" data-copy-next="${p.id}" ${free === 0 || expired ? "disabled" : ""}
                     class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
                       free === 0 || expired
                         ? "bg-slate-800/60 text-slate-500 cursor-not-allowed"
-                        : "bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20"
+                        : "bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-md shadow-emerald-500/20"
                     }">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
-                    <span>Копировать своб.</span>
+                    <span>${copyBtnText}</span>
                   </button>
 
                   <button type="button" data-toggle-expand="${p.id}"
-                    class="px-3 py-2.5 rounded-xl bg-[#201842] hover:bg-[#2a2057] text-purple-100 border border-purple-700/50 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    class="px-3 py-2.5 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 border border-emerald-800/60 text-xs font-bold transition flex items-center justify-center gap-1.5">
                     <span>${isExpanded ? "Скрыть ссылки" : `Ссылки (${total})`}</span>
                     <svg class="w-3.5 h-3.5 transition-transform ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -1038,54 +1372,76 @@
                   </button>
                 </div>
 
-                <!-- Collapsible Links List -->
-                ${isExpanded ? `
-                  <div class="pt-2 border-t border-purple-900/50 space-y-2 max-h-96 overflow-y-auto pr-0.5">
-                    ${orderedLinks.length === 0 ? `<p class="text-xs text-purple-300/50 text-center py-2">Ссылок пока нет</p>` : ""}
-                    ${orderedLinks.map((lnk, i) => `
-                      <div class="rounded-xl p-2.5 border transition ${
-                        lnk.claimed
-                          ? "bg-[#0c0918]/75 border-slate-800/80 opacity-65"
-                          : "bg-[#110c26] border-purple-800/60"
-                      }">
-                        <div class="flex items-center gap-2">
-                          <input type="checkbox" data-toggle-link="${p.id}:${lnk.id}" ${lnk.claimed ? "checked" : ""}
-                            title="Отметить как отданную"
-                            class="w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
-
-                          <span class="text-xs truncate flex-1 select-all ${
-                            lnk.claimed ? "line-through text-slate-400" : "text-purple-100 font-medium"
-                          }">${escapeHtml(lnk.url)}</span>
-
-                          <button type="button" data-copy-url="${escapeAttr(lnk.url)}"
-                            class="px-2 py-1 rounded-lg text-[11px] font-bold shrink-0 transition ${
-                              lnk.claimed
-                                ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                                : "bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300"
-                            }">
-                            Копир.
-                          </button>
-                        </div>
-
-                        <div class="mt-2 pl-6">
-                          <input type="text" data-link-note="${p.id}:${lnk.id}" value="${escapeAttr(lnk.note || "")}"
-                            placeholder="Заметка: кому отдал и за что (необязательно)..."
-                            class="link-note-input w-full bg-[#090712]/90 border border-purple-900/50 focus:border-emerald-400 rounded-lg px-2.5 py-1 text-[11px] text-purple-100 placeholder-purple-300/35 outline-none transition" />
-                        </div>
-                      </div>
-                    `).join("")}
-
-                    <button type="button" data-quick-add-link="${p.id}"
-                      class="w-full py-2 rounded-xl border border-dashed border-purple-700/70 hover:border-emerald-400/70 text-xs font-bold text-purple-200 hover:text-emerald-300 transition">
-                      + Добавить ещё ссылку в этот набор
-                    </button>
-                  </div>
-                ` : ""}
+                ${renderExpandedLinksHtml(p, orderedLinks, isExpanded)}
               </div>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    // Zebra alternating backgrounds + quick note templates + claimed greyed/strikethrough at bottom
+    function renderExpandedLinksHtml(p, orderedLinks, isExpanded) {
+      if (!isExpanded) return "";
+      const templatesHtml = (categories.noteTemplates || []).map(tpl => `
+        <button type="button" data-apply-tpl="${escapeAttr(p.id)}:${escapeAttr(tpl)}"
+          class="px-2 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/25 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300 transition">
+          + ${escapeHtml(tpl)}
+        </button>
+      `).join("");
+
+      return `
+        <div class="pt-2 border-t border-emerald-900/50 space-y-1.5 max-h-96 overflow-y-auto pr-0.5">
+          ${orderedLinks.length === 0 ? `<p class="text-xs text-emerald-200/50 text-center py-2">Ссылок пока нет</p>` : ""}
+          ${orderedLinks.map((lnk, idx) => {
+            const isOddRow = idx % 2 === 1;
+            const rowBg = lnk.claimed
+              ? (isOddRow ? "bg-[#09110e]/85 border-slate-800/80 opacity-60" : "bg-[#0d1814]/85 border-slate-800/80 opacity-60")
+              : (isOddRow ? "bg-[#143024] border-emerald-700/60" : "bg-[#091c14] border-emerald-900/70");
+
+            return `
+              <div class="rounded-xl p-2.5 border transition ${rowBg}">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold text-emerald-300/50 w-4 text-center shrink-0">${idx + 1}</span>
+                  <input type="checkbox" data-toggle-link="${p.id}:${lnk.id}" ${lnk.claimed ? "checked" : ""}
+                    title="Отметить как отданную"
+                    class="w-4 h-4 rounded accent-emerald-400 cursor-pointer shrink-0" />
+
+                  <span class="text-xs truncate flex-1 select-all ${
+                    lnk.claimed ? "line-through text-slate-400" : "text-emerald-50 font-medium"
+                  }">${escapeHtml(lnk.url)}</span>
+
+                  <button type="button" data-copy-url="${escapeAttr(lnk.url)}"
+                    class="px-2 py-1 rounded-lg text-[11px] font-bold shrink-0 transition ${
+                      lnk.claimed
+                        ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                        : "bg-emerald-400/20 hover:bg-emerald-400/35 text-emerald-300"
+                    }">
+                    Копир.
+                  </button>
+                </div>
+
+                <div class="mt-2 pl-6 space-y-1.5">
+                  <input type="text" data-link-note="${p.id}:${lnk.id}" value="${escapeAttr(lnk.note || "")}"
+                    placeholder="Заметка: кому отдал и за что (необязательно)..."
+                    class="link-note-input w-full bg-[#050e0a]/90 border border-emerald-900/50 focus:border-emerald-400 rounded-lg px-2.5 py-1 text-[11px] text-emerald-100 placeholder-emerald-200/35 outline-none transition" />
+
+                  ${templatesHtml ? `
+                    <div class="flex flex-wrap items-center gap-1" data-tpl-row="${p.id}:${lnk.id}">
+                      ${templatesHtml}
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+
+          <button type="button" data-quick-add-link="${p.id}"
+            class="w-full py-2 rounded-xl border border-dashed border-emerald-800/70 hover:border-emerald-400/70 text-xs font-bold text-emerald-200 hover:text-emerald-300 transition">
+            + Добавить ещё ссылку в этот набор
+          </button>
+        </div>
+      `;
     }
 
     async function persistPack(pack) {
@@ -1103,7 +1459,6 @@
       }
     }
 
-    // Parse Supercell Creators table or raw links
     function parseSupercellInput(rawText) {
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const extractedLinks = [];
@@ -1112,17 +1467,17 @@
       let detectedGame = "";
 
       const urlRegex = /(https?:\/\/[^\s\t]+)/i;
-      // Match DD.MM.YYYY, HH:MM
       const dateRegex = /(\d{2})\.(\d{2})\.(\d{4})[,\s]+(\d{2}):(\d{2})/;
 
       for (const line of lines) {
+        if (/^title\b/i.test(line) && /link\b/i.test(line)) continue;
+
         const urlMatch = line.match(urlRegex);
         if (!urlMatch) continue;
 
         const url = urlMatch[1].trim();
         if (extractedLinks.some(x => x.url === url)) continue;
 
-        // Detect game from domain
         if (!detectedGame) {
           if (/brawlstars/i.test(url)) detectedGame = "Brawl Stars";
           else if (/clashroyale/i.test(url)) detectedGame = "Clash Royale";
@@ -1132,23 +1487,21 @@
           else if (/boombeach/i.test(url)) detectedGame = "Boom Beach";
         }
 
-        // Split by tab or multiple spaces to read columns
-        const cols = line.split(/\t+|\s{2,}/).map(c => c.trim()).filter(Boolean);
-        if (cols.length >= 2 && !detectedTitle) {
-          const urlColIdx = cols.findIndex(c => urlRegex.test(c));
-          if (urlColIdx > 0) {
-            detectedTitle = cols[0];
+        if (!detectedTitle) {
+          const beforeUrl = line.slice(0, urlMatch.index).trim();
+          const titleCandidate = beforeUrl
+            .split(/\t+|\s{2,}/)
+            .map(s => s.trim())
+            .filter(Boolean)[0] || beforeUrl;
+
+          if (titleCandidate && !/^title$/i.test(titleCandidate)) {
+            detectedTitle = titleCandidate;
           }
         }
 
-        // Check Is Claimable column (No -> already claimed)
-        let isClaimed = false;
-        const claimCol = cols.find(c => /^(yes|no)$/i.test(c));
-        if (claimCol && /^no$/i.test(claimCol)) {
-          isClaimed = true;
-        }
+        const afterUrl = line.slice(urlMatch.index + urlMatch[0].length);
+        const isClaimed = /\bno\b/i.test(afterUrl) && !/\byes\b/i.test(afterUrl);
 
-        // Extract date
         if (!detectedExpiryIso) {
           const dm = line.match(dateRegex);
           if (dm) {
@@ -1191,6 +1544,8 @@
         voucherGame.value = detectedGame;
       }
 
+      modalLinks = modalLinks.filter(l => (l.url || "").trim().length > 0);
+
       const existingUrls = new Set(modalLinks.map(l => l.url));
       let addedCount = 0;
       for (const item of extractedLinks) {
@@ -1203,24 +1558,24 @@
 
       bulkPasteInput.value = "";
       renderModalLinks();
-      showToast(`Добавлено ссылок: ${addedCount}`);
+      showToast(`Распознано ссылок: ${addedCount}`);
     });
 
     function renderModalLinks() {
       modalLinksCount.textContent = modalLinks.length;
       if (modalLinks.length === 0) {
-        modalLinksList.innerHTML = `<div class="text-xs text-purple-300/50 text-center py-4 bg-[#0d091d] rounded-xl border border-purple-900/40">Нажми «+ Добавить ссылку» или вставь таблицу выше</div>`;
+        modalLinksList.innerHTML = `<div class="text-xs text-emerald-200/50 text-center py-4 bg-[#06130e] rounded-xl border border-emerald-900/40">Нажми «+ Добавить ссылку» или вставь таблицу выше</div>`;
         return;
       }
 
       modalLinksList.innerHTML = modalLinks.map((lnk, idx) => `
-        <div class="flex items-center gap-2 bg-[#0d091d] border border-purple-900/60 rounded-xl p-2">
-          <input type="checkbox" data-modal-link-claimed="${idx}" ${lnk.claimed ? "checked" : ""} title="Отдана" class="w-4 h-4 accent-emerald-500 shrink-0" />
+        <div class="flex items-center gap-2 bg-[#06130e] border border-emerald-900/60 rounded-xl p-2">
+          <input type="checkbox" data-modal-link-claimed="${idx}" ${lnk.claimed ? "checked" : ""} title="Отдана" class="w-4 h-4 accent-emerald-400 shrink-0" />
           <input type="url" required data-modal-link-url="${idx}" value="${escapeAttr(lnk.url)}" placeholder="https://link.brawlstars.com/voucher/..."
-            class="flex-1 min-w-0 bg-transparent text-xs text-white placeholder-purple-300/35 outline-none" />
+            class="flex-1 min-w-0 bg-transparent text-xs text-white placeholder-emerald-200/35 outline-none" />
           <input type="text" data-modal-link-note="${idx}" value="${escapeAttr(lnk.note || "")}" placeholder="Заметка..."
-            class="w-28 sm:w-36 bg-[#16112b] border border-purple-900/50 rounded-lg px-2 py-1 text-[11px] text-purple-100 placeholder-purple-300/35 outline-none" />
-          <button type="button" data-modal-link-del="${idx}" class="p-1 text-purple-400 hover:text-rose-400 shrink-0" title="Удалить ссылку">×</button>
+            class="w-28 sm:w-36 bg-[#0d2018] border border-emerald-900/50 rounded-lg px-2 py-1 text-[11px] text-emerald-100 placeholder-emerald-200/35 outline-none" />
+          <button type="button" data-modal-link-del="${idx}" class="p-1 text-emerald-300/70 hover:text-rose-400 shrink-0" title="Удалить ссылку">×</button>
         </div>
       `).join("");
     }
@@ -1256,7 +1611,6 @@
       }
     });
 
-    // Image compression helper
     function compressImage(fileOrBlob, maxWidth = 950, quality = 0.8) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1301,12 +1655,13 @@
 
     function openVoucherModal(existing = null, prefillImage = "", focusBulk = false) {
       bulkPasteInput.value = "";
+      quickCustomTypeInput.value = "";
       if (existing) {
         modalTitle.textContent = "Редактировать набор";
         editVoucherId.value = existing.id;
         voucherTitle.value = existing.title || "";
         voucherGame.value = existing.game || categories.games[0] || "";
-        voucherType.value = existing.type || categories.types[0] || "";
+        voucherType.value = existing.type || "Другое";
         voucherExpiry.value = toDatetimeLocalValue(existing.expiresAt);
         voucherImageFit.value = existing.imageFit || "contain";
         setModalImage(existing.image || "");
@@ -1316,7 +1671,7 @@
         editVoucherId.value = "";
         voucherForm.reset();
         voucherGame.value = categories.games[0] || "";
-        voucherType.value = categories.types[0] || "";
+        voucherType.value = categories.types.includes("Другое") ? "Другое" : (categories.types[0] || "");
         voucherExpiry.value = toDatetimeLocalValue();
         voucherImageFit.value = "contain";
         setModalImage(prefillImage || "");
@@ -1371,7 +1726,6 @@
       setModalImage("");
     });
 
-    // Global Ctrl+V screenshot paste
     window.addEventListener("paste", async (e) => {
       const items = e.clipboardData?.items;
       if (!items) return;
@@ -1426,9 +1780,8 @@
       showToast("Набор сохранён");
     });
 
-    // Card Interactions
     vouchersGrid.addEventListener("click", async (e) => {
-      // Copy next free link
+      // Copy next free link (with optional auto-claim + undo)
       const nextPackId = e.target.closest("[data-copy-next]")?.getAttribute("data-copy-next");
       if (nextPackId) {
         const pack = packs.find(p => p.id === nextPackId);
@@ -1436,7 +1789,17 @@
         if (freeLink) {
           try {
             await navigator.clipboard.writeText(freeLink.url);
-            showToast("Свободная ссылка скопирована");
+            if (autoClaimOnCopy) {
+              freeLink.claimed = true;
+              await persistPack(pack);
+              showToast("Скопирована и отмечена отданной", async () => {
+                freeLink.claimed = false;
+                await persistPack(pack);
+                showToast("Возвращена в свободные");
+              });
+            } else {
+              showToast("Свободная ссылка скопирована");
+            }
           } catch {
             showToast("Не удалось скопировать");
           }
@@ -1444,7 +1807,27 @@
         return;
       }
 
-      // Expand / collapse links list
+      // Apply quick note template
+      const tplBtn = e.target.closest("[data-apply-tpl]");
+      if (tplBtn) {
+        const rowPair = tplBtn.parentElement?.getAttribute("data-tpl-row");
+        const attrVal = tplBtn.getAttribute("data-apply-tpl") || "";
+        const colonIdx = attrVal.indexOf(":");
+        const tplText = colonIdx >= 0 ? attrVal.slice(colonIdx + 1) : "";
+        if (rowPair && tplText) {
+          const [packId, linkId] = rowPair.split(":");
+          const pack = packs.find(p => p.id === packId);
+          const link = pack?.links.find(l => l.id === linkId);
+          if (pack && link) {
+            const cur = (link.note || "").trim();
+            link.note = cur ? `${cur} — ${tplText}` : tplText;
+            await persistPack(pack);
+            showToast(`Заметка: ${link.note}`);
+          }
+        }
+        return;
+      }
+
       const expId = e.target.closest("[data-toggle-expand]")?.getAttribute("data-toggle-expand");
       if (expId) {
         if (expandedPacks.has(expId)) expandedPacks.delete(expId);
@@ -1453,7 +1836,6 @@
         return;
       }
 
-      // Copy specific link
       const copyUrl = e.target.closest("[data-copy-url]")?.getAttribute("data-copy-url");
       if (copyUrl) {
         try {
@@ -1465,7 +1847,6 @@
         return;
       }
 
-      // Quick add link inside expanded card
       const quickAddPackId = e.target.closest("[data-quick-add-link]")?.getAttribute("data-quick-add-link");
       if (quickAddPackId) {
         const pack = packs.find(p => p.id === quickAddPackId);
@@ -1473,7 +1854,6 @@
         return;
       }
 
-      // Edit pack
       const editId = e.target.closest("[data-edit]")?.getAttribute("data-edit");
       if (editId) {
         const pack = packs.find(p => p.id === editId);
@@ -1481,7 +1861,6 @@
         return;
       }
 
-      // Delete pack
       const delId = e.target.closest("[data-delete]")?.getAttribute("data-delete");
       if (delId) {
         if (currentUser) {
@@ -1496,7 +1875,6 @@
       }
     });
 
-    // Toggle claimed checkbox inside card
     vouchersGrid.addEventListener("change", async (e) => {
       const togglePair = e.target.getAttribute("data-toggle-link");
       if (togglePair) {
@@ -1536,19 +1914,18 @@
       showToast("Заметка сохранена");
     }
 
-    // Filter listeners
     document.querySelectorAll(".status-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         currentStatusFilter = btn.getAttribute("data-status");
         document.querySelectorAll(".status-tab").forEach(b => {
-          b.classList.remove("bg-emerald-500", "text-slate-950", "font-bold");
+          b.classList.remove("bg-emerald-400", "text-slate-950", "font-extrabold");
           if (b.getAttribute("data-status") !== "EXPIRING") {
-            b.classList.add("bg-[#1f183d]", "text-purple-200", "font-semibold");
+            b.classList.add("bg-[#0e241b]", "text-emerald-200", "font-semibold");
           }
         });
         if (currentStatusFilter !== "EXPIRING") {
-          btn.classList.remove("bg-[#1f183d]", "text-purple-200", "font-semibold");
-          btn.classList.add("bg-emerald-500", "text-slate-950", "font-bold");
+          btn.classList.remove("bg-[#0e241b]", "text-emerald-200", "font-semibold");
+          btn.classList.add("bg-emerald-400", "text-slate-950", "font-extrabold");
         }
         renderPacks();
       });
@@ -1571,7 +1948,6 @@
       return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    // Init
     loadLocalData();
     populateCategorySelects();
     updateStats();
