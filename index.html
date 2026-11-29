@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="rewave Vault" />
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b241b'/%3E%3Cpath d='M16 32c0-10 7-17 16-17s16 7 16 17v6H16v-6z' fill='%2310b981' stroke='%2305110d' stroke-width='3'/%3E%3Crect x='19' y='26' width='26' height='14' rx='5' fill='%23064e3b' stroke='%2305110d' stroke-width='3'/%3E%3Ccircle cx='26' cy='33' r='2.5' fill='%23fde047'/%3E%3Ccircle cx='38' cy='33' r='2.5' fill='%23fde047'/%3E%3Cpath d='M15 44c0-5 7-8 17-8s17 3 17 8l-5 5-6-3-6 4-6-4-6 3-5-5z' fill='%23a7f3d0' stroke='%2305110d' stroke-width='3'/%3E%3C/svg%3E" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
   <title>rewave • Supercell Creator Vault</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,9 +57,78 @@
       opacity: 0.65;
       pointer-events: none;
     }
-    .creator-badge {
-      background: linear-gradient(90deg, #0284c7 0%, #0369a1 65%, #0284c7 100%);
-      box-shadow: 0 3px 0 #041322, 0 6px 16px rgba(2, 132, 199, 0.3);
+    /* Official Supercell Verified Creator Ribbon Badge */
+    .sc-verified-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding-left: 20px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .sc-verified-btn:hover {
+      filter: brightness(1.07);
+    }
+    .sc-verified-btn:active {
+      transform: translateY(1px);
+    }
+    .sc-shield-wrap {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      z-index: 2;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65));
+    }
+    .sc-ribbon-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 34px;
+      padding: 0 22px 0 28px;
+      background: linear-gradient(180deg, #1b8ce8 0%, #0d6ec2 52%, #0a58a3 100%);
+      border: 2.5px solid #04090f;
+      border-left: none;
+      clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 12px) 100%, 0 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+    .sc-ribbon-border-overlay {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: #04090f;
+      padding: 2.5px 2.5px 2.5px 0;
+      clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 13px) 100%, 0 100%);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+    }
+    .sc-ribbon-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 31px;
+      padding: 0 20px 0 27px;
+      background: linear-gradient(180deg, #1d92f0 0%, #0e70c7 55%, #0a59a4 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 60%, calc(100% - 11px) 100%, 0 100%);
+    }
+    /* Diagonal strikethrough for fully claimed cards in ALL tab */
+    .claimed-diagonal-strike::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top right,
+        transparent calc(50% - 2px),
+        rgba(244, 63, 94, 0.85) calc(50% - 2px),
+        rgba(244, 63, 94, 0.85) calc(50% + 2px),
+        transparent calc(50% + 2px)
+      );
+      pointer-events: none;
     }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #050e0a; }
@@ -69,296 +138,396 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-500/35 selection:text-emerald-100 relative overflow-x-hidden">
 
-  <!-- Decorative Floating Watermark Pins -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-[0.05]">
-    <div id="bgPinLeft" class="w-64 h-64 -left-12 top-36 fixed -rotate-12"></div>
-    <div id="bgPinRight" class="w-72 h-72 -right-14 bottom-16 fixed rotate-12"></div>
+  <!-- AUTH GATE: Required Google Login Screen -->
+  <div id="authGateScreen" class="fixed inset-0 z-50 bg-[#050e0a] flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-card border border-emerald-800/70 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+      <div id="gateAvatarBox" class="w-24 h-24 mx-auto rounded-3xl overflow-hidden border-2 border-pink-400/60 shadow-xl shadow-black/50"></div>
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+          <span>rewave • Supercell Creator Vault</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black text-white">Закрытый доступ</h1>
+        <p id="gateSubtitle" class="text-sm text-emerald-100/75">
+          Для использования сайта необходимо войти через аккаунт Google.
+        </p>
+      </div>
+
+      <!-- Login Action -->
+      <div id="gateLoginSection" class="space-y-3">
+        <button id="gateGoogleLoginBtn" type="button"
+          class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-emerald-50 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-lg transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Войти через Google</span>
+        </button>
+      </div>
+
+      <!-- Pending Approval Section -->
+      <div id="gatePendingSection" class="hidden space-y-3">
+        <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-left space-y-1">
+          <p class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Ожидание одобрения</p>
+          <p class="text-xs text-emerald-100/85">
+            Заявка для <span id="pendingUserEmail" class="font-bold text-white"></span> отправлена администратору (<span class="text-emerald-300 font-semibold">@rewave_bs</span>). Доступ откроется сразу после подтверждения.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button id="checkAccessAgainBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+            Проверить статус
+          </button>
+          <button id="gateSignOutBtn" type="button" class="py-2.5 px-3 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-200 border border-emerald-800/60 text-xs font-bold transition">
+            Сменить аккаунт
+          </button>
+        </div>
+      </div>
+
+      <!-- Blocked Section -->
+      <div id="gateBlockedSection" class="hidden space-y-3">
+        <div class="p-3.5 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-left space-y-1">
+          <p class="text-xs font-extrabold text-rose-300 uppercase tracking-wider">Доступ запрещён</p>
+          <p class="text-xs text-rose-100/85">
+            Администратор ограничил доступ для аккаунта <span id="blockedUserEmail" class="font-bold text-white"></span>.
+          </p>
+        </div>
+        <button id="gateBlockedSignOutBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-200 border border-emerald-800/60 text-xs font-bold transition">
+          Выйти из аккаунта
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-emerald-900/60 bg-[#06130e]/92 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand + Avatar + @rewave_bs Badge -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div id="headerLogoPin" class="w-11 h-11 rounded-2xl bg-[#0c241b] border border-emerald-500/40 p-1 shadow-lg shadow-emerald-950/60 shrink-0 flex items-center justify-center"></div>
+  <!-- APP SHELL (Hidden until authorized & approved) -->
+  <div id="appShell" class="hidden min-h-screen flex-col">
 
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-black tracking-tight text-sm sm:text-base text-emerald-100">
-              rewave vault
-            </span>
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 border-b border-emerald-900/60 bg-[#06130e]/92 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand + Original Avatar + Official @rewave_bs Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="headerLogoPin" class="w-11 h-11 rounded-2xl overflow-hidden border-2 border-pink-400/50 shadow-lg shadow-black/50 shrink-0 flex items-center justify-center bg-[#231026]"></div>
 
-            <!-- Verified Creator @rewave_bs Copy Pill -->
-            <button id="copyCreatorTagBtn" type="button" title="Скопировать @rewave_bs"
-              class="creator-badge inline-flex items-center gap-2 pl-1.5 pr-2.5 py-0.5 rounded-lg border border-sky-300/40 text-white hover:brightness-110 active:translate-y-0.5 transition">
-              <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-sky-950/70 border border-sky-200/40 text-[11px] font-black text-sky-200">
-                C
+          <div class="min-w-0">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="font-black tracking-tight text-sm sm:text-base text-emerald-100">
+                rewave vault
               </span>
-              <span class="leading-none text-left">
-                <span class="block text-[8px] font-extrabold tracking-widest uppercase text-sky-100/90">VERIFIED CREATOR</span>
-                <span class="block text-xs font-black tracking-tight text-white">@rewave_bs</span>
-              </span>
-              <svg class="w-3.5 h-3.5 text-sky-100/90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+
+              <!-- Exact Reference Verified Creator @rewave_bs Ribbon -->
+              <button id="copyCreatorTagBtn" type="button" title="Нажми, чтобы скопировать @rewave_bs" class="sc-verified-btn">
+                <span class="sc-shield-wrap">
+                  <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left & Right Wings -->
+                    <path d="M13 28H4L7 38L16 42L13 28Z" fill="#04090F"/>
+                    <path d="M12 30H6.5L8.5 36.8L14.5 39.5L12 30Z" fill="url(#wingGradL)"/>
+                    <path d="M51 28H60L57 38L48 42L51 28Z" fill="#04090F"/>
+                    <path d="M52 30H57.5L55.5 36.8L49.5 39.5L52 30Z" fill="url(#wingGradR)"/>
+                    <!-- Outer Pentagon Shield -->
+                    <path d="M32 6L52 17L47 47L32 58L17 47L12 17L32 6Z" fill="#04090F"/>
+                    <path d="M32 9.5L48.8 18.8L44.5 45.2L32 54.5L19.5 45.2L15.2 18.8L32 9.5Z" fill="url(#shieldFacet)"/>
+                    <!-- Inner Blue Gem -->
+                    <path d="M23 19H43V37L36 44H21V21L23 19Z" fill="#052347"/>
+                    <path d="M24 20H42V36L35.5 42.5H22V22L24 20Z" fill="url(#gemGrad)" stroke="#7DD3FC" stroke-width="1.4"/>
+                    <!-- Block Letter C -->
+                    <path d="M27 25H37V29H30V33H37V37H27V25Z" fill="#FFFFFF"/>
+                    <defs>
+                      <linearGradient id="wingGradL" x1="6" y1="30" x2="14" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#BAE6FD"/><stop offset="1" stop-color="#0284C7"/>
+                      </linearGradient>
+                      <linearGradient id="wingGradR" x1="58" y1="30" x2="50" y2="40" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#BAE6FD"/><stop offset="1" stop-color="#0284C7"/>
+                      </linearGradient>
+                      <linearGradient id="shieldFacet" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#E0F2FE"/><stop offset="0.45" stop-color="#38BDF8"/><stop offset="1" stop-color="#0369A1"/>
+                      </linearGradient>
+                      <linearGradient id="gemGrad" x1="22" y1="20" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#38BDF8"/><stop offset="1" stop-color="#0369A1"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </span>
+                <span class="sc-ribbon-border-overlay">
+                  <span class="sc-ribbon-inner">
+                    <span class="block text-[7.5px] font-black tracking-[0.09em] uppercase text-white/95 leading-none text-center">VERIFIED CREATOR</span>
+                    <span class="block text-[14.5px] font-black tracking-tight text-white leading-tight mt-0.5">@rewave_bs</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div id="syncStatus" class="flex items-center gap-1.5 text-xs text-emerald-300/70 mt-0.5">
+              <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="syncText">Синхронизировано</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Socials + Site TG Block + Admin Users + Backup + Actions -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Social Links -->
+          <div class="flex items-center gap-1 bg-[#0b1f17] border border-emerald-800/50 rounded-xl p-1">
+            <a href="https://t.me/rewave_bs" target="_blank" rel="noopener noreferrer" title="Telegram: @rewave_bs"
+              class="px-2 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
               </svg>
+              <span class="hidden xl:inline">TG</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@rewave_bs" target="_blank" rel="noopener noreferrer" title="TikTok: @rewave_bs"
+              class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 text-xs font-semibold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span class="hidden xl:inline">TT</span>
+            </a>
+
+            <a href="https://youtube.com/@rewave_bs" target="_blank" rel="noopener noreferrer" title="YouTube: @rewave_bs"
+              class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span class="hidden xl:inline">YT</span>
+            </a>
+          </div>
+
+          <!-- Separate Site TGK Block -->
+          <a href="https://t.me/rewave_creator" target="_blank" rel="noopener noreferrer" title="ТГК сайта: https://t.me/rewave_creator"
+            class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-bold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span class="hidden sm:inline">ТГК сайта</span>
+          </a>
+
+          <!-- Admin Users Access Control Button (Visible only for romanvetrogan82606@gmail.com) -->
+          <button id="openUsersAdminBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 text-xs sm:text-sm font-bold items-center gap-1.5 transition">
+            <span>Пользователи</span>
+            <span id="pendingUsersBadge" class="hidden px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">0</span>
+          </button>
+
+          <!-- Backup Export / Import -->
+          <div class="flex items-center gap-1 bg-[#0b1f17] border border-emerald-800/50 rounded-xl p-1">
+            <button id="exportBackupBtn" type="button" title="Скачать резервную копию прогресса (.json)"
+              class="px-2 py-1.5 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span class="hidden lg:inline">Бэкап</span>
+            </button>
+            <button id="importBackupBtn" type="button" title="Восстановить прогресс из .json файла"
+              class="px-2 py-1.5 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span class="hidden lg:inline">Импорт</span>
+            </button>
+            <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+
+          <button id="openCategoriesBtn" class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-800/60 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+            </svg>
+            <span class="hidden md:inline">Настройки</span>
+          </button>
+
+          <button id="openAddBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Добавить пак</span>
+          </button>
+
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+      <!-- Green Creator Banner -->
+      <section class="emerald-banner rounded-2xl sm:rounded-3xl border border-emerald-700/40 p-3.5 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 shadow-2xl shadow-black/40">
+        <div class="flex items-center gap-3 relative z-10">
+          <div id="bannerAvatarPin" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-pink-400/60 shrink-0 shadow-lg bg-[#231026]"></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+                Supercell Creator Vault
+              </span>
+              <span class="text-xs text-emerald-200/80 font-semibold">@rewave_bs</span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold text-white mt-0.5">Ваучеры и награды rewave</h1>
+            <p class="hidden sm:block text-xs text-emerald-100/75 mt-0.5">Вставляй таблицы из Supercell Creators целиком — ссылки, название и срок подтянутся сами.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 relative z-10 self-end sm:self-center">
+          <button id="quickPasteTableBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>Вставить таблицу</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Stats Grid (5 Cards) -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+        <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Всего ссылок</p>
+            <p id="statTotalLinks" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</p>
+            <p id="statPacksSub" class="text-[10px] sm:text-[11px] text-emerald-300/50 mt-0.5">в 0 наборах</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Свободные</p>
+            <p id="statFreeLinks" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+            <p class="text-[10px] sm:text-[11px] text-emerald-300/60 mt-0.5">готовы к выдаче</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Отдано</p>
+            <p id="statClaimedLinks" class="text-xl sm:text-2xl font-extrabold text-teal-300 mt-0.5">0</p>
+            <p class="text-[10px] sm:text-[11px] text-emerald-300/50 mt-0.5">выдано зрителям</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-300 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Скоро сгорят</p>
+            <p id="statExpiring" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
+            <p class="text-[10px] sm:text-[11px] text-amber-300/60 mt-0.5">паков &lt; 3 дн.</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1 bg-card/95 border border-rose-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] sm:text-xs text-rose-200/75 font-medium">Сгорело неразданных</p>
+            <p id="statWastedLinks" class="text-xl sm:text-2xl font-extrabold text-rose-400 mt-0.5">0</p>
+            <p id="statWastedSub" class="text-[10px] sm:text-[11px] text-rose-300/60 mt-0.5">в 0 истекших паках</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters, Search with Clear (X), Auto-claim & Compact Mode -->
+      <section class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[200px]">
+            <svg class="w-4 h-4 text-emerald-300/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Поиск по названию, заметке (кому отдал) или ссылке..."
+              class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder-emerald-200/35 outline-none transition" />
+            <button id="clearSearchBtn" type="button" title="Очистить поиск"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 hover:text-white items-center justify-center text-sm font-bold transition">
+              ×
             </button>
           </div>
 
-          <div id="syncStatus" class="flex items-center gap-1.5 text-xs text-emerald-300/70 mt-0.5">
-            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="syncText">Вход не выполнен</span>
-          </div>
-        </div>
-      </div>
+          <!-- Auto-claim on copy toggle -->
+          <label title="Автоматически помечать свободную ссылку отданной при нажатии «Копир. и отдать»"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] border border-emerald-800/60 text-xs font-bold text-emerald-100 cursor-pointer select-none transition">
+            <input id="autoClaimToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-400 cursor-pointer" />
+            <span>Авто-отметка при копир.</span>
+          </label>
 
-      <!-- Socials + Site TG Block + Backup + Actions -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <!-- Social Links -->
-        <div class="flex items-center gap-1 bg-[#0b1f17] border border-emerald-800/50 rounded-xl p-1">
-          <a href="https://t.me/rewave_bs" target="_blank" rel="noopener noreferrer" title="Telegram: @rewave_bs"
-            class="px-2 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold flex items-center gap-1 transition">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          <!-- Compact mode toggle -->
+          <button id="toggleCompactBtn" type="button" title="Переключить миниатюрный режим карточек"
+            class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] border border-emerald-800/60 text-xs font-bold text-emerald-200 flex items-center gap-1.5 shrink-0 transition">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
             </svg>
-            <span class="hidden xl:inline">TG</span>
-          </a>
-
-          <a href="https://www.tiktok.com/@rewave_bs" target="_blank" rel="noopener noreferrer" title="TikTok: @rewave_bs"
-            class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 text-xs font-semibold flex items-center gap-1 transition">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-            </svg>
-            <span class="hidden xl:inline">TT</span>
-          </a>
-
-          <a href="https://youtube.com/@rewave_bs" target="_blank" rel="noopener noreferrer" title="YouTube: @rewave_bs"
-            class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1 transition">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            <span class="hidden xl:inline">YT</span>
-          </a>
-        </div>
-
-        <!-- Separate Site TGK Block -->
-        <a href="https://t.me/rewave_creator" target="_blank" rel="noopener noreferrer" title="ТГК сайта: https://t.me/rewave_creator"
-          class="px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-bold flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-          <span class="hidden sm:inline">ТГК сайта</span>
-        </a>
-
-        <!-- Backup Export / Import -->
-        <div class="flex items-center gap-1 bg-[#0b1f17] border border-emerald-800/50 rounded-xl p-1">
-          <button id="exportBackupBtn" type="button" title="Скачать резервную копию прогресса (.json)"
-            class="px-2 py-1.5 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 transition">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span class="hidden lg:inline">Бэкап</span>
+            <span id="compactLabel">Мини-вид</span>
           </button>
-          <button id="importBackupBtn" type="button" title="Восстановить прогресс из .json файла"
-            class="px-2 py-1.5 rounded-lg hover:bg-emerald-900/50 text-emerald-200 text-xs font-semibold flex items-center gap-1 transition">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            <span class="hidden lg:inline">Импорт</span>
-          </button>
-          <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
         </div>
 
-        <button id="openCategoriesBtn" class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-800/60 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
-          </svg>
-          <span class="hidden md:inline">Категории</span>
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="filterGame" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
+            <option value="ALL">Все игры</option>
+          </select>
 
-        <button id="openAddBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>Добавить пак</span>
-        </button>
+          <select id="filterType" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
+            <option value="ALL">Все типы наград</option>
+          </select>
 
-        <div id="authArea"></div>
-      </div>
-    </div>
-  </header>
+          <select id="sortSelect" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
+            <option value="expiryActiveFirst">Сначала скоро истекающие (активные)</option>
+            <option value="expiryAsc">По сроку (все подряд)</option>
+            <option value="newest">Сначала новые</option>
+            <option value="freeDesc">Больше свободных ссылок</option>
+          </select>
+        </div>
 
-  <!-- Main Content -->
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
-
-    <!-- Green Creator Banner -->
-    <section class="emerald-banner rounded-2xl sm:rounded-3xl border border-emerald-700/40 p-3.5 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 shadow-2xl shadow-black/40">
-      <div class="flex items-center gap-3 relative z-10">
-        <div id="bannerAvatarPin" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-[#081b14]/90 border-2 border-emerald-400/50 p-1 shrink-0 shadow-lg"></div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
-              Supercell Creator Vault
-            </span>
-            <span class="text-xs text-emerald-200/80 font-semibold">@rewave_bs</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div id="statusTabs" class="flex flex-wrap items-center gap-1.5">
+            <button data-status="AVAILABLE" class="status-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 text-slate-950 transition">Есть свободные</button>
+            <button data-status="ALL" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Все</button>
+            <button data-status="COMPLETED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Все розданы</button>
+            <button data-status="EXPIRED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Истекшие</button>
+            <button data-status="EXPIRING" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">🔥 Скоро сгорят</button>
+            <button data-status="TRASH" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-rose-300/90 hover:bg-rose-950/50 border border-rose-900/40 transition flex items-center gap-1">
+              <span>Удалённые</span>
+              <span id="trashCountBadge" class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-[10px] font-extrabold">0</span>
+            </button>
           </div>
-          <h1 class="text-base sm:text-xl font-extrabold text-white mt-0.5">Ваучеры и награды rewave</h1>
-          <p class="hidden sm:block text-xs text-emerald-100/75 mt-0.5">Вставляй таблицы из Supercell Creators целиком — ссылки, название и срок подтянутся сами.</p>
+          <span id="shownCount" class="text-xs text-emerald-300/60">Показано: 0 из 0</span>
         </div>
+      </section>
+
+      <!-- Packs Grid -->
+      <section id="vouchersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start"></section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-card/90 border border-dashed border-emerald-800/70 rounded-3xl p-10 text-center space-y-3">
+        <div id="emptyPin" class="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-pink-400/40"></div>
+        <h3 id="emptyTitle" class="text-base font-bold text-white">В этом разделе пока пусто</h3>
+        <p id="emptyDesc" class="text-sm text-emerald-100/70 max-w-md mx-auto">
+          Нажми <span class="text-emerald-400 font-semibold">«Добавить пак»</span> или переключи вкладку фильтра выше.
+        </p>
       </div>
-
-      <div class="flex items-center gap-2 relative z-10 self-end sm:self-center">
-        <button id="quickPasteTableBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-          </svg>
-          <span>Вставить таблицу</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Stats Grid (5 Cards including Burned Unclaimed) -->
-    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
-      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Всего ссылок</p>
-          <p id="statTotalLinks" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</p>
-          <p id="statPacksSub" class="text-[10px] sm:text-[11px] text-emerald-300/50 mt-0.5">в 0 наборах</p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Свободные</p>
-          <p id="statFreeLinks" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
-          <p class="text-[10px] sm:text-[11px] text-emerald-300/60 mt-0.5">готовы к выдаче</p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Отдано</p>
-          <p id="statClaimedLinks" class="text-xl sm:text-2xl font-extrabold text-teal-300 mt-0.5">0</p>
-          <p class="text-[10px] sm:text-[11px] text-emerald-300/50 mt-0.5">выдано зрителям</p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-300 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] sm:text-xs text-emerald-200/70 font-medium">Скоро сгорят</p>
-          <p id="statExpiring" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
-          <p class="text-[10px] sm:text-[11px] text-amber-300/60 mt-0.5">паков &lt; 3 дн.</p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="col-span-2 sm:col-span-1 bg-card/95 border border-rose-900/50 rounded-2xl p-3 sm:p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] sm:text-xs text-rose-200/75 font-medium">Сгорело неразданных</p>
-          <p id="statWastedLinks" class="text-xl sm:text-2xl font-extrabold text-rose-400 mt-0.5">0</p>
-          <p id="statWastedSub" class="text-[10px] sm:text-[11px] text-rose-300/60 mt-0.5">в 0 истекших паках</p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center text-rose-400 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Filters, Search, Auto-claim Toggle & Compact Mode -->
-    <section class="bg-card/95 border border-emerald-900/50 rounded-2xl p-3.5 sm:p-4 space-y-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 min-w-[200px]">
-          <svg class="w-4 h-4 text-emerald-300/60 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input id="searchInput" type="text" placeholder="Поиск по названию, заметке (кому отдал) или ссылке..."
-            class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-emerald-200/35 outline-none transition" />
-        </div>
-
-        <!-- Auto-claim on copy toggle -->
-        <label title="Автоматически помечать свободную ссылку отданной при нажатии «Копир. своб.»"
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] border border-emerald-800/60 text-xs font-bold text-emerald-100 cursor-pointer select-none transition">
-          <input id="autoClaimToggle" type="checkbox" class="w-4 h-4 rounded accent-emerald-400 cursor-pointer" />
-          <span>Авто-отметка при копир.</span>
-        </label>
-
-        <!-- Compact mode toggle -->
-        <button id="toggleCompactBtn" type="button" title="Переключить миниатюрный режим карточек"
-          class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] border border-emerald-800/60 text-xs font-bold text-emerald-200 flex items-center gap-1.5 shrink-0 transition">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-          </svg>
-          <span id="compactLabel">Мини-вид</span>
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <select id="filterGame" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
-          <option value="ALL">Все игры</option>
-        </select>
-
-        <select id="filterType" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
-          <option value="ALL">Все типы наград</option>
-        </select>
-
-        <select id="sortSelect" class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-emerald-100 outline-none">
-          <option value="expiryAsc">Сначала скоро истекающие</option>
-          <option value="newest">Сначала новые</option>
-          <option value="freeDesc">Больше свободных ссылок</option>
-        </select>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-        <div id="statusTabs" class="flex flex-wrap items-center gap-1.5">
-          <button data-status="ALL" class="status-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-400 text-slate-950 transition">Все</button>
-          <button data-status="AVAILABLE" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Есть свободные</button>
-          <button data-status="COMPLETED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Все розданы</button>
-          <button data-status="EXPIRED" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0e241b] text-emerald-200 hover:bg-[#153528] transition">Истекшие</button>
-          <button data-status="EXPIRING" class="status-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">🔥 Скоро сгорят</button>
-        </div>
-        <span id="shownCount" class="text-xs text-emerald-300/60">Показано: 0 из 0</span>
-      </div>
-    </section>
-
-    <!-- Packs Grid -->
-    <section id="vouchersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start"></section>
-
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden bg-card/90 border border-dashed border-emerald-800/70 rounded-3xl p-10 text-center space-y-3">
-      <div id="emptyPin" class="w-16 h-16 mx-auto"></div>
-      <h3 class="text-base font-bold text-white">Наборов ваучеров пока нет</h3>
-      <p class="text-sm text-emerald-100/70 max-w-md mx-auto">
-        Нажми <span class="text-emerald-400 font-semibold">«Добавить пак»</span> или вставь скопированную таблицу из портала Supercell Creators — все ссылки разложатся по полочкам.
-      </p>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <!-- Add / Edit Pack Modal -->
   <div id="voucherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
     <div class="bg-card border border-emerald-800/70 rounded-3xl w-full max-w-2xl p-4 sm:p-6 space-y-4 my-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div id="modalPin" class="w-8 h-8"></div>
+          <div id="modalPin" class="w-9 h-9 rounded-xl overflow-hidden border border-pink-400/50"></div>
           <h2 id="modalTitle" class="text-lg font-extrabold text-white">Новый набор ваучеров</h2>
         </div>
         <button id="closeVoucherModal" class="p-1.5 rounded-xl text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition">
@@ -384,6 +553,7 @@
           <textarea id="bulkPasteInput" rows="3"
             placeholder="Вставь сюда строки из таблицы Supercell Creators (Title / Link / Is Claimable / Valid until) или ссылки с новой строки..."
             class="w-full bg-[#050e0a] border border-emerald-900/60 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-emerald-100 placeholder-emerald-200/30 outline-none"></textarea>
+          <div id="duplicateWarningBox" class="hidden p-2.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200"></div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -404,7 +574,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <p class="text-xs text-emerald-100 font-medium">Нажми для выбора или вставь через Ctrl+V</p>
-                <p class="text-[11px] text-emerald-200/50">Автоматическое сжатие для быстрой синхронизации</p>
+                <p class="text-[11px] text-emerald-200/50">Если не добавить — поставится твоя аватарка</p>
               </div>
               <button type="button" id="clearImageBtn" class="hidden mt-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-medium">
                 Удалить фото
@@ -440,10 +610,22 @@
               </button>
             </div>
 
+            <!-- Safe 4-digit Year Date & Time Inputs (No 5th digit bug) -->
             <div>
               <label class="block text-xs font-semibold text-emerald-100 mb-1">Общий срок действия до *</label>
-              <input id="voucherExpiry" type="datetime-local" required
-                class="w-full bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+              <div class="grid grid-cols-5 gap-1.5">
+                <input id="expDay" type="text" inputmode="numeric" maxlength="2" placeholder="ДД" required
+                  class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-2 py-2 text-sm text-center text-white outline-none" />
+                <input id="expMonth" type="text" inputmode="numeric" maxlength="2" placeholder="ММ" required
+                  class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-2 py-2 text-sm text-center text-white outline-none" />
+                <input id="expYear" type="text" inputmode="numeric" maxlength="4" placeholder="ГГГГ" required
+                  class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-2 py-2 text-sm text-center text-white outline-none" />
+                <input id="expHour" type="text" inputmode="numeric" maxlength="2" placeholder="ЧЧ" required
+                  class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-2 py-2 text-sm text-center text-white outline-none" />
+                <input id="expMinute" type="text" inputmode="numeric" maxlength="2" placeholder="ММ" required
+                  class="bg-[#06130e] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-2 py-2 text-sm text-center text-white outline-none" />
+              </div>
+              <p class="text-[10px] text-emerald-300/50 mt-1">День . Месяц . Год (4 цифры) — Часы : Минуты</p>
             </div>
           </div>
         </div>
@@ -468,16 +650,31 @@
     </div>
   </div>
 
-  <!-- Categories & Note Templates Manager Modal -->
+  <!-- Settings: Categories, Note Templates & Custom Winner Message Template Modal -->
   <div id="categoriesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
     <div class="bg-card border border-emerald-800/70 rounded-3xl w-full max-w-xl p-5 sm:p-6 space-y-5 my-auto shadow-2xl">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-white">Категории и шаблоны заметок</h2>
+        <h2 class="text-lg font-extrabold text-white">Настройки, категории и шаблоны</h2>
         <button id="closeCategoriesModal" class="p-1.5 rounded-xl text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+      </div>
+
+      <!-- Custom Winner Share Message Template -->
+      <div class="space-y-2 bg-[#071811] border border-emerald-800/60 rounded-2xl p-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Шаблон сообщения при выдаче ссылки</h3>
+          <span class="text-[11px] text-emerald-200/60">Тег <code class="text-amber-300">{link}</code> заменится на ссылку</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="shareMsgTemplateInput" type="text" placeholder="Например: Твоя награда от @rewave_bs: {link}"
+            class="flex-1 bg-[#050e0a] border border-emerald-900/60 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          <button id="saveShareMsgTplBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+            Сохранить
+          </button>
+        </div>
       </div>
 
       <div class="space-y-2.5">
@@ -516,6 +713,25 @@
     </div>
   </div>
 
+  <!-- Admin Access Control Modal (romanvetrogan82606@gmail.com) -->
+  <div id="usersAdminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="bg-card border border-sky-700/60 rounded-3xl w-full max-w-2xl p-5 sm:p-6 space-y-4 my-auto shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Управление доступом к сайту</h2>
+          <p class="text-xs text-emerald-200/70">Одобряй или блокируй пользователей, вошедших через Google</p>
+        </div>
+        <button id="closeUsersAdminModal" class="p-1.5 rounded-xl text-emerald-300 hover:text-white hover:bg-emerald-900/50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="adminUsersList" class="max-h-96 overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
   <!-- Toast with optional Undo button -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-2.5 rounded-xl bg-[#0e291e] border border-emerald-400/50 text-white text-sm font-semibold shadow-2xl">
     <span id="toastText"></span>
@@ -527,94 +743,112 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const PIN_HAPPY_SVG = `
-      <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 54C24 33 41 18 62 18C83 18 98 33 98 54V66H24V54Z" fill="#10B981" stroke="#05110D" stroke-width="5"/>
-        <path d="M64 19L55 32L63 38L57 47" stroke="#05110D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="13" y="48" width="13" height="24" rx="5" fill="#059669" stroke="#05110D" stroke-width="4.5"/>
-        <rect x="94" y="48" width="13" height="24" rx="5" fill="#059669" stroke="#05110D" stroke-width="4.5"/>
-        <circle cx="20" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
-        <circle cx="100" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
-        <rect x="27" y="38" width="66" height="44" rx="12" fill="#064E3B" stroke="#05110D" stroke-width="5"/>
-        <path d="M40 58C43 52 49 52 52 58" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M68 58C71 52 77 52 80 58" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M54 45V51M60 44V51M66 45V51" stroke="#05110D" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M22 86C22 71 39 64 60 64C81 64 98 71 98 86L88 99L77 92L66 101L55 92L44 101L33 92L24 98L22 86Z" fill="#A7F3D0" stroke="#05110D" stroke-width="5" stroke-linejoin="round"/>
-        <rect x="43" y="72" width="34" height="17" rx="8.5" fill="#FFFFFF" stroke="#05110D" stroke-width="4"/>
-        <path d="M53 73V88M60 73V88M67 73V88" stroke="#05110D" stroke-width="3"/>
+    const ADMIN_EMAIL = "romanvetrogan82606@gmail.com";
+
+    // Authentic Original rewave Character Pin SVG (Pink hat, purple headphones, yellow accents, lavender beard, cyan pixel drop on pink BS background)
+    const ORIGINAL_PIN_SVG = `
+      <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bsPinkBg" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#F7C2CC"/>
+            <stop offset="65%" stop-color="#DF7C94"/>
+            <stop offset="100%" stop-color="#C85A77"/>
+          </radialGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#bsPinkBg)"/>
+        <!-- Faint BS Star Pattern -->
+        <g opacity="0.14" fill="#9E3552">
+          <circle cx="34" cy="36" r="14"/><circle cx="168" cy="166" r="16"/>
+          <circle cx="32" cy="164" r="12"/><circle cx="164" cy="34" r="11"/>
+        </g>
+        <!-- Cyan Pixel Water Drop -->
+        <g transform="translate(132, 14)">
+          <path d="M22 0H26V6H30V12H36V20H42V36H36V42H12V36H6V20H12V12H18V6H22V0Z" fill="#090B10"/>
+          <path d="M22 6H26V12H30V20H36V34H30V38H18V34H12V20H18V12H22V6Z" fill="#00E5FF"/>
+          <rect x="16" y="22" width="6" height="6" fill="#FFFFFF"/>
+        </g>
+        <!-- Pink Hat -->
+        <path d="M46 92C46 58 72 36 104 36C136 36 160 58 160 92V112H46V92Z" fill="#D1168A" stroke="#0B0E11" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M107 38L95 57L108 66L99 79" stroke="#0B0E11" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Purple Headphones & Yellow Ear Accents -->
+        <rect x="33" y="84" width="22" height="44" rx="9" fill="#B438D6" stroke="#0B0E11" stroke-width="7"/>
+        <rect x="145" y="84" width="22" height="44" rx="9" fill="#B438D6" stroke="#0B0E11" stroke-width="7"/>
+        <circle cx="48" cy="133" r="9" fill="#FACC15" stroke="#0B0E11" stroke-width="6"/>
+        <circle cx="152" cy="133" r="9" fill="#FACC15" stroke="#0B0E11" stroke-width="6"/>
+        <!-- Dark Green Face Mask -->
+        <rect x="52" y="72" width="96" height="64" rx="18" fill="#1F634D" stroke="#0B0E11" stroke-width="8"/>
+        <!-- Sad/Chill Brows & Closed Eyes -->
+        <path d="M68 91C73 86 80 85 86 87" stroke="#0B0E11" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M132 91C127 86 120 85 114 87" stroke="#0B0E11" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M70 105C75 107 82 107 87 105" stroke="#0B0E11" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M113 105C118 107 125 107 130 105" stroke="#0B0E11" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M92 84V93M100 82V93M108 84V93" stroke="#0B0E11" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Lavender Beard -->
+        <path d="M46 144C46 121 71 111 100 111C129 111 154 121 154 144L140 164L123 153L106 167L90 153L73 167L57 154L46 144Z" fill="#C7A6DF" stroke="#0B0E11" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M87 129C93 133 107 133 113 129" stroke="#0B0E11" stroke-width="6.5" stroke-linecap="round"/>
+        <!-- Thumbs Up Hand -->
+        <g transform="translate(24, 114) rotate(-14)">
+          <rect x="0" y="16" width="38" height="44" rx="14" fill="#1F634D" stroke="#0B0E11" stroke-width="7.5"/>
+          <path d="M14 18V8C14 2 24 2 24 8V22" fill="#1F634D" stroke="#0B0E11" stroke-width="7.5" stroke-linecap="round"/>
+        </g>
       </svg>`;
 
-    const PIN_CHILL_SVG = `
-      <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M26 54C26 33 42 18 62 18C82 18 96 33 96 54V66H26V54Z" fill="#34D399" stroke="#05110D" stroke-width="5"/>
-        <path d="M74 21L64 33L71 39L65 47" stroke="#05110D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="15" y="48" width="13" height="24" rx="5" fill="#10B981" stroke="#05110D" stroke-width="4.5"/>
-        <rect x="92" y="48" width="13" height="24" rx="5" fill="#10B981" stroke="#05110D" stroke-width="4.5"/>
-        <circle cx="22" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
-        <circle cx="98" cy="74" r="5" fill="#FACC15" stroke="#05110D" stroke-width="3.5"/>
-        <rect x="29" y="38" width="62" height="44" rx="12" fill="#064E3B" stroke="#05110D" stroke-width="5"/>
-        <path d="M40 57C43 62 49 62 52 57" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M68 57C71 62 77 62 80 57" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M54 45V51M60 44V51M66 45V51" stroke="#05110D" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M24 86C24 71 40 64 60 64C80 64 96 71 96 86L87 99L76 92L65 101L55 92L44 101L34 92L25 98L24 86Z" fill="#A7F3D0" stroke="#05110D" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M51 77C55 82 65 82 69 77" stroke="#05110D" stroke-width="4.5" stroke-linecap="round"/>
-      </svg>`;
+    const ORIGINAL_PIN_DATA_URL = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(ORIGINAL_PIN_SVG.trim());
 
-    document.getElementById("headerLogoPin").innerHTML = PIN_HAPPY_SVG;
-    document.getElementById("bannerAvatarPin").innerHTML = PIN_CHILL_SVG;
-    document.getElementById("bgPinLeft").innerHTML = PIN_HAPPY_SVG;
-    document.getElementById("bgPinRight").innerHTML = PIN_CHILL_SVG;
-    document.getElementById("emptyPin").innerHTML = PIN_CHILL_SVG;
-    document.getElementById("modalPin").innerHTML = PIN_HAPPY_SVG;
+    document.getElementById("gateAvatarBox").innerHTML = ORIGINAL_PIN_SVG;
+    document.getElementById("headerLogoPin").innerHTML = ORIGINAL_PIN_SVG;
+    document.getElementById("bannerAvatarPin").innerHTML = ORIGINAL_PIN_SVG;
+    document.getElementById("emptyPin").innerHTML = ORIGINAL_PIN_SVG;
+    document.getElementById("modalPin").innerHTML = ORIGINAL_PIN_SVG;
 
     (function setupIcons() {
+      const fav = document.getElementById("faviconLink");
+      if (fav) fav.href = ORIGINAL_PIN_DATA_URL;
       try {
-        const svgBlob = new Blob([PIN_HAPPY_SVG], { type: "image/svg+xml" });
-        const svgUrl = URL.createObjectURL(svgBlob);
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
           canvas.width = 512;
           canvas.height = 512;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#0d2018";
-          ctx.fillRect(0, 0, 512, 512);
-          ctx.drawImage(img, 36, 36, 440, 440);
+          ctx.drawImage(img, 0, 0, 512, 512);
           const pngDataUrl = canvas.toDataURL("image/png");
-
-          const fav = document.getElementById("faviconLink");
           if (fav) {
             fav.type = "image/png";
             fav.href = pngDataUrl;
           }
-
           const appleIcon = document.createElement("link");
           appleIcon.rel = "apple-touch-icon";
           appleIcon.href = pngDataUrl;
           document.head.appendChild(appleIcon);
-
-          const manifest = {
-            name: "rewave Creator Vault",
-            short_name: "rewave",
-            start_url: window.location.href,
-            scope: window.location.origin + window.location.pathname,
-            display: "standalone",
-            background_color: "#050e0a",
-            theme_color: "#06140f",
-            icons: [{ src: pngDataUrl, sizes: "512x512", type: "image/png" }]
-          };
-          const manBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-          const manLink = document.createElement("link");
-          manLink.rel = "manifest";
-          manLink.href = URL.createObjectURL(manBlob);
-          document.head.appendChild(manLink);
-          URL.revokeObjectURL(svgUrl);
         };
-        img.src = svgUrl;
+        img.src = ORIGINAL_PIN_DATA_URL;
       } catch (e) {}
     })();
+
+    // Contrast Game Badge Colors
+    const GAME_COLOR_MAP = {
+      "Brawl Stars": "bg-amber-950/90 text-amber-300 border-amber-400/50",
+      "Clash Royale": "bg-blue-950/90 text-sky-300 border-sky-400/50",
+      "Clash of Clans": "bg-orange-950/90 text-orange-300 border-orange-400/50",
+      "Squad Busters": "bg-purple-950/90 text-fuchsia-300 border-fuchsia-400/50",
+      "Hay Day": "bg-lime-950/90 text-lime-300 border-lime-400/50",
+      "Boom Beach": "bg-cyan-950/90 text-cyan-300 border-cyan-400/50"
+    };
+    const FALLBACK_GAME_COLORS = [
+      "bg-indigo-950/90 text-indigo-300 border-indigo-400/50",
+      "bg-teal-950/90 text-teal-300 border-teal-400/50",
+      "bg-rose-950/90 text-rose-300 border-rose-400/50"
+    ];
+
+    function getGameBadgeClass(gameName) {
+      if (GAME_COLOR_MAP[gameName]) return GAME_COLOR_MAP[gameName];
+      let hash = 0;
+      for (let i = 0; i < (gameName || "").length; i++) hash = gameName.charCodeAt(i) + ((hash << 5) - hash);
+      return FALLBACK_GAME_COLORS[Math.abs(hash) % FALLBACK_GAME_COLORS.length];
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyBCyp12uB5tsMCM6UqmBwQK-vODqDB-xF0",
@@ -634,20 +868,23 @@
     const DEFAULT_GAMES = ["Brawl Stars", "Clash Royale", "Clash of Clans", "Squad Busters", "Hay Day", "Boom Beach"];
     const DEFAULT_TYPES = ["Другое", "Пин", "Спрей", "Иконка", "Скин", "БП", "Стар дропы"];
     const DEFAULT_NOTE_TEMPLATES = ["розыгрыш ТГ", "конкурс ТТ", "актив Ютуб", "раздача"];
+    const DEFAULT_SHARE_TEMPLATE = "Твоя награда от @rewave_bs: {link}";
 
-    const LOCAL_VOUCHERS_KEY = "sc_vault_packs_v3";
-    const LOCAL_CATS_KEY = "sc_vault_cats_v3";
     const LOCAL_COMPACT_KEY = "sc_vault_compact_v1";
     const LOCAL_AUTOCLAIM_KEY = "sc_vault_autoclaim_v1";
 
     let currentUser = null;
+    let isAdminUser = false;
     let packs = [];
+    let allUsersList = [];
     let categories = {
       games: [...DEFAULT_GAMES],
       types: [...DEFAULT_TYPES],
-      noteTemplates: [...DEFAULT_NOTE_TEMPLATES]
+      noteTemplates: [...DEFAULT_NOTE_TEMPLATES],
+      shareMessageTemplate: DEFAULT_SHARE_TEMPLATE
     };
-    let currentStatusFilter = "ALL";
+    // Default filter is AVAILABLE ("Есть свободные") per item 13
+    let currentStatusFilter = "AVAILABLE";
     let compactMode = false;
     let autoClaimOnCopy = true;
     let currentImageData = "";
@@ -655,20 +892,32 @@
     let expandedPacks = new Set();
     let unsubPacks = null;
     let unsubCats = null;
+    let unsubUsers = null;
     let lastUndoHandler = null;
 
     // Elements
+    const authGateScreen = document.getElementById("authGateScreen");
+    const appShell = document.getElementById("appShell");
+    const gateSubtitle = document.getElementById("gateSubtitle");
+    const gateLoginSection = document.getElementById("gateLoginSection");
+    const gatePendingSection = document.getElementById("gatePendingSection");
+    const gateBlockedSection = document.getElementById("gateBlockedSection");
+    const pendingUserEmail = document.getElementById("pendingUserEmail");
+    const blockedUserEmail = document.getElementById("blockedUserEmail");
+
     const authArea = document.getElementById("authArea");
     const syncDot = document.getElementById("syncDot");
     const syncText = document.getElementById("syncText");
     const vouchersGrid = document.getElementById("vouchersGrid");
     const emptyState = document.getElementById("emptyState");
     const shownCount = document.getElementById("shownCount");
+    const trashCountBadge = document.getElementById("trashCountBadge");
 
     const filterGame = document.getElementById("filterGame");
     const filterType = document.getElementById("filterType");
     const sortSelect = document.getElementById("sortSelect");
     const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const autoClaimToggle = document.getElementById("autoClaimToggle");
 
     const voucherModal = document.getElementById("voucherModal");
@@ -679,11 +928,18 @@
     const voucherGame = document.getElementById("voucherGame");
     const voucherType = document.getElementById("voucherType");
     const quickCustomTypeInput = document.getElementById("quickCustomTypeInput");
-    const voucherExpiry = document.getElementById("voucherExpiry");
     const voucherImageFit = document.getElementById("voucherImageFit");
     const bulkPasteInput = document.getElementById("bulkPasteInput");
+    const duplicateWarningBox = document.getElementById("duplicateWarningBox");
     const modalLinksList = document.getElementById("modalLinksList");
     const modalLinksCount = document.getElementById("modalLinksCount");
+
+    // Date inputs (5 separate fields so year never allows 5th digit)
+    const expDay = document.getElementById("expDay");
+    const expMonth = document.getElementById("expMonth");
+    const expYear = document.getElementById("expYear");
+    const expHour = document.getElementById("expHour");
+    const expMinute = document.getElementById("expMinute");
 
     const imageDropZone = document.getElementById("imageDropZone");
     const imageFileInput = document.getElementById("imageFileInput");
@@ -692,12 +948,18 @@
     const clearImageBtn = document.getElementById("clearImageBtn");
 
     const categoriesModal = document.getElementById("categoriesModal");
+    const shareMsgTemplateInput = document.getElementById("shareMsgTemplateInput");
     const gamesList = document.getElementById("gamesList");
     const typesList = document.getElementById("typesList");
     const noteTemplatesList = document.getElementById("noteTemplatesList");
     const newGameInput = document.getElementById("newGameInput");
     const newTypeInput = document.getElementById("newTypeInput");
     const newNoteTplInput = document.getElementById("newNoteTplInput");
+
+    const openUsersAdminBtn = document.getElementById("openUsersAdminBtn");
+    const pendingUsersBadge = document.getElementById("pendingUsersBadge");
+    const usersAdminModal = document.getElementById("usersAdminModal");
+    const adminUsersList = document.getElementById("adminUsersList");
 
     const toastEl = document.getElementById("toast");
     const toastTextEl = document.getElementById("toastText");
@@ -716,7 +978,7 @@
         toastEl.classList.add("hidden");
         toastEl.classList.remove("flex");
         lastUndoHandler = null;
-      }, undoFn ? 4200 : 2400);
+      }, undoFn ? 4500 : 2500);
     }
 
     toastUndoBtn.addEventListener("click", async () => {
@@ -736,19 +998,52 @@
       } catch {}
     });
 
+    // Auto-advance between Date & Time numeric fields (strictly 4 digits for Year)
+    function bindDateAutoAdvance(inputEl, maxLen, nextEl) {
+      inputEl.addEventListener("input", () => {
+        inputEl.value = inputEl.value.replace(/\D/g, "").slice(0, maxLen);
+        if (inputEl.value.length === maxLen && nextEl) {
+          nextEl.focus();
+          nextEl.select();
+        }
+      });
+    }
+    bindDateAutoAdvance(expDay, 2, expMonth);
+    bindDateAutoAdvance(expMonth, 2, expYear);
+    bindDateAutoAdvance(expYear, 4, expHour);
+    bindDateAutoAdvance(expHour, 2, expMinute);
+    bindDateAutoAdvance(expMinute, 2, null);
+
+    function setDateFieldsFromIso(isoOrMs) {
+      const d = isoOrMs ? new Date(isoOrMs) : new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+      const valid = isNaN(d.getTime()) ? new Date(Date.now() + 14 * 24 * 60 * 60 * 1000) : d;
+      const pad = n => String(n).padStart(2, "0");
+      expDay.value = pad(valid.getDate());
+      expMonth.value = pad(valid.getMonth() + 1);
+      expYear.value = String(valid.getFullYear());
+      expHour.value = pad(valid.getHours());
+      expMinute.value = pad(valid.getMinutes());
+    }
+
+    function getIsoFromDateFields() {
+      const dd = Math.min(31, Math.max(1, parseInt(expDay.value, 10) || 1));
+      const mm = Math.min(12, Math.max(1, parseInt(expMonth.value, 10) || 1));
+      const yyyy = Math.min(2099, Math.max(2020, parseInt(expYear.value, 10) || new Date().getFullYear()));
+      const hh = Math.min(23, Math.max(0, parseInt(expHour.value, 10) || 0));
+      const min = Math.min(59, Math.max(0, parseInt(expMinute.value, 10) || 0));
+      const pad = n => String(n).padStart(2, "0");
+      const d = new Date(`${yyyy}-${pad(mm)}-${pad(dd)}T${pad(hh)}:${pad(min)}:00`);
+      return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+    }
+
     function normalizePack(raw) {
-      if (Array.isArray(raw.links)) {
-        return {
-          ...raw,
-          imageFit: raw.imageFit || "contain",
-          links: raw.links.map((l, idx) => ({
-            id: l.id || `lnk_${idx}_${Math.random().toString(36).slice(2, 6)}`,
-            url: l.url || "",
-            claimed: Boolean(l.claimed),
-            note: l.note || ""
-          }))
-        };
-      }
+      const linksArr = Array.isArray(raw.links) ? raw.links : (raw.url ? [{
+        id: "lnk_0",
+        url: raw.url,
+        claimed: raw.status === "GIVEN",
+        note: raw.note || ""
+      }] : []);
+
       return {
         id: raw.id,
         title: raw.title || "Награда",
@@ -756,49 +1051,28 @@
         type: raw.type || "Другое",
         expiresAt: raw.expiresAt || new Date().toISOString(),
         image: raw.image || "",
-        imageFit: "contain",
-        links: raw.url ? [{
-          id: "lnk_0",
-          url: raw.url,
-          claimed: raw.status === "GIVEN",
-          note: raw.note || ""
-        }] : [],
+        imageFit: raw.imageFit || "contain",
+        pinned: Boolean(raw.pinned),
+        deleted: Boolean(raw.deleted),
+        deletedAt: raw.deletedAt || null,
+        links: linksArr.map((l, idx) => ({
+          id: l.id || `lnk_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          order: typeof l.order === "number" ? l.order : (idx + 1),
+          url: l.url || "",
+          claimed: Boolean(l.claimed),
+          note: l.note || ""
+        })),
         createdAt: raw.createdAt || Date.now(),
         updatedAt: raw.updatedAt || Date.now()
       };
     }
 
-    function loadLocalData() {
-      try {
-        compactMode = localStorage.getItem(LOCAL_COMPACT_KEY) === "1";
-        updateCompactButton();
-
-        const savedAutoClaim = localStorage.getItem(LOCAL_AUTOCLAIM_KEY);
-        autoClaimOnCopy = savedAutoClaim === null ? true : savedAutoClaim === "1";
-        autoClaimToggle.checked = autoClaimOnCopy;
-
-        const v = localStorage.getItem(LOCAL_VOUCHERS_KEY);
-        if (v) packs = JSON.parse(v).map(normalizePack);
-        const c = localStorage.getItem(LOCAL_CATS_KEY);
-        if (c) {
-          const parsed = JSON.parse(c);
-          categories = {
-            games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : [...DEFAULT_GAMES],
-            types: Array.isArray(parsed.types) && parsed.types.length ? parsed.types : [...DEFAULT_TYPES],
-            noteTemplates: Array.isArray(parsed.noteTemplates) && parsed.noteTemplates.length ? parsed.noteTemplates : [...DEFAULT_NOTE_TEMPLATES]
-          };
-        }
-        if (!categories.types.includes("Другое")) {
-          categories.types.unshift("Другое");
-        }
-      } catch (e) {}
-    }
-
-    function saveLocalData() {
-      try {
-        localStorage.setItem(LOCAL_VOUCHERS_KEY, JSON.stringify(packs));
-        localStorage.setItem(LOCAL_CATS_KEY, JSON.stringify(categories));
-      } catch (e) {}
+    function loadPrefs() {
+      compactMode = localStorage.getItem(LOCAL_COMPACT_KEY) === "1";
+      updateCompactButton();
+      const savedAutoClaim = localStorage.getItem(LOCAL_AUTOCLAIM_KEY);
+      autoClaimOnCopy = savedAutoClaim === null ? true : savedAutoClaim === "1";
+      autoClaimToggle.checked = autoClaimOnCopy;
     }
 
     autoClaimToggle.addEventListener("change", () => {
@@ -820,11 +1094,31 @@
       renderPacks();
     });
 
+    // Search input + clear (X) button
+    searchInput.addEventListener("input", () => {
+      if (searchInput.value.trim().length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+        clearSearchBtn.classList.add("flex");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+        clearSearchBtn.classList.remove("flex");
+      }
+      renderPacks();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      clearSearchBtn.classList.remove("flex");
+      searchInput.focus();
+      renderPacks();
+    });
+
     // Backup Export & Import (.json)
     document.getElementById("exportBackupBtn").addEventListener("click", () => {
       const backupPayload = {
         app: "rewave_creator_vault",
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         categories,
         packs
@@ -832,9 +1126,8 @@
       const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const dateStamp = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `rewave-vault-backup-${dateStamp}.json`;
+      a.download = `rewave-vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -843,16 +1136,13 @@
     });
 
     const importBackupInput = document.getElementById("importBackupInput");
-    document.getElementById("importBackupBtn").addEventListener("click", () => {
-      importBackupInput.click();
-    });
+    document.getElementById("importBackupBtn").addEventListener("click", () => importBackupInput.click());
 
     importBackupInput.addEventListener("change", async () => {
       const file = importBackupInput.files?.[0];
-      if (!file) return;
+      if (!file || !currentUser) return;
       try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
+        const parsed = JSON.parse(await file.text());
         if (!parsed || !Array.isArray(parsed.packs)) {
           showToast("Неверный формат файла бэкапа");
           return;
@@ -862,22 +1152,15 @@
           categories = {
             games: Array.isArray(parsed.categories.games) && parsed.categories.games.length ? parsed.categories.games : categories.games,
             types: Array.isArray(parsed.categories.types) && parsed.categories.types.length ? parsed.categories.types : categories.types,
-            noteTemplates: Array.isArray(parsed.categories.noteTemplates) && parsed.categories.noteTemplates.length ? parsed.categories.noteTemplates : categories.noteTemplates
+            noteTemplates: Array.isArray(parsed.categories.noteTemplates) && parsed.categories.noteTemplates.length ? parsed.categories.noteTemplates : categories.noteTemplates,
+            shareMessageTemplate: parsed.categories.shareMessageTemplate || categories.shareMessageTemplate || DEFAULT_SHARE_TEMPLATE
           };
           if (!categories.types.includes("Другое")) categories.types.unshift("Другое");
           await saveCategories();
         }
-
-        if (currentUser) {
-          setSyncState("sync", "Восстановление...");
-          for (const p of restoredPacks) {
-            await setDoc(doc(db, "users", currentUser.uid, "vouchers", p.id), p);
-          }
-        } else {
-          packs = restoredPacks;
-          saveLocalData();
-          updateStats();
-          renderPacks();
+        setSyncState("sync", "Восстановление...");
+        for (const p of restoredPacks) {
+          await setDoc(doc(db, "users", currentUser.uid, "vouchers", p.id), p);
         }
         showToast(`Восстановлено наборов: ${restoredPacks.length}`);
       } catch (err) {
@@ -896,36 +1179,206 @@
       );
     }
 
-    function renderAuthUI(user) {
-      if (user) {
-        authArea.innerHTML = `
-          <div class="flex items-center gap-2">
-            <img src="${user.photoURL || ''}" alt="" class="w-8 h-8 rounded-full border border-emerald-400/50 object-cover ${user.photoURL ? '' : 'hidden'}" />
-            <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-200 text-xs font-semibold border border-emerald-800/60 transition">Выйти</button>
-          </div>
-        `;
-        document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-      } else {
-        authArea.innerHTML = `
-          <button id="googleLoginBtn" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-950 text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow">
-            <svg class="w-4 h-4" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-            </svg>
-            <span class="hidden md:inline">Войти с Google</span>
-          </button>
-        `;
-        document.getElementById("googleLoginBtn").addEventListener("click", async () => {
-          try {
-            await signInWithPopup(auth, provider);
-          } catch (err) {
-            showToast("Ошибка входа: " + (err.code || err.message));
-          }
-        });
+    function showGateState(state, email = "") {
+      appShell.classList.add("hidden");
+      appShell.classList.remove("flex");
+      authGateScreen.classList.remove("hidden");
+      authGateScreen.classList.add("flex");
+
+      gateLoginSection.classList.add("hidden");
+      gatePendingSection.classList.add("hidden");
+      gateBlockedSection.classList.add("hidden");
+
+      if (state === "login") {
+        gateSubtitle.textContent = "Для использования сайта необходимо войти через аккаунт Google.";
+        gateLoginSection.classList.remove("hidden");
+      } else if (state === "pending") {
+        gateSubtitle.textContent = "Доступ ограничен администратором сайта.";
+        pendingUserEmail.textContent = email;
+        gatePendingSection.classList.remove("hidden");
+      } else if (state === "blocked") {
+        gateSubtitle.textContent = "Вход в приложение закрыт.";
+        blockedUserEmail.textContent = email;
+        gateBlockedSection.classList.remove("hidden");
       }
     }
+
+    function unlockAppShell(user) {
+      authGateScreen.classList.add("hidden");
+      authGateScreen.classList.remove("flex");
+      appShell.classList.remove("hidden");
+      appShell.classList.add("flex");
+
+      authArea.innerHTML = `
+        <div class="flex items-center gap-2">
+          <img src="${user.photoURL || ''}" alt="" title="${escapeAttr(user.email || '')}" class="w-8 h-8 rounded-full border border-emerald-400/50 object-cover ${user.photoURL ? '' : 'hidden'}" />
+          <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-200 text-xs font-semibold border border-emerald-800/60 transition">Выйти</button>
+        </div>
+      `;
+      document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+    }
+
+    async function handleGoogleLogin() {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showToast("Ошибка входа: " + (err.code || err.message));
+      }
+    }
+
+    document.getElementById("gateGoogleLoginBtn").addEventListener("click", handleGoogleLogin);
+    document.getElementById("gateSignOutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("gateBlockedSignOutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("checkAccessAgainBtn").addEventListener("click", async () => {
+      if (!currentUser) return;
+      await verifyUserAccess(currentUser);
+      showToast("Статус доступа проверен");
+    });
+
+    async function verifyUserAccess(user) {
+      const emailLower = (user.email || "").toLowerCase();
+      isAdminUser = emailLower === ADMIN_EMAIL.toLowerCase();
+
+      const accessRef = doc(db, "access_requests", user.uid);
+      const snap = await getDoc(accessRef);
+
+      if (isAdminUser) {
+        if (!snap.exists() || snap.data().status !== "approved") {
+          await setDoc(accessRef, {
+            uid: user.uid,
+            email: user.email || "",
+            displayName: user.displayName || "Admin",
+            photoURL: user.photoURL || "",
+            status: "approved",
+            role: "admin",
+            updatedAt: Date.now()
+          }, { merge: true });
+        }
+        openUsersAdminBtn.classList.remove("hidden");
+        openUsersAdminBtn.classList.add("inline-flex");
+        unlockAppShell(user);
+        subscribeCloud(user.uid);
+        subscribeAdminUsers();
+        return;
+      }
+
+      openUsersAdminBtn.classList.add("hidden");
+      openUsersAdminBtn.classList.remove("inline-flex");
+
+      if (!snap.exists()) {
+        await setDoc(accessRef, {
+          uid: user.uid,
+          email: user.email || "",
+          displayName: user.displayName || "Пользователь",
+          photoURL: user.photoURL || "",
+          status: "pending",
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        });
+        showGateState("pending", user.email || "");
+        return;
+      }
+
+      const status = snap.data().status;
+      if (status === "approved") {
+        unlockAppShell(user);
+        subscribeCloud(user.uid);
+      } else if (status === "blocked") {
+        showGateState("blocked", user.email || "");
+      } else {
+        showGateState("pending", user.email || "");
+      }
+    }
+
+    function subscribeAdminUsers() {
+      if (unsubUsers) unsubUsers();
+      unsubUsers = onSnapshot(collection(db, "access_requests"), (snap) => {
+        allUsersList = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+        const pendingCount = allUsersList.filter(u => u.status === "pending").length;
+        if (pendingCount > 0) {
+          pendingUsersBadge.textContent = pendingCount;
+          pendingUsersBadge.classList.remove("hidden");
+        } else {
+          pendingUsersBadge.classList.add("hidden");
+        }
+        renderAdminUsersList();
+      });
+    }
+
+    function renderAdminUsersList() {
+      if (!isAdminUser) return;
+      const sorted = [...allUsersList].sort((a, b) => {
+        const order = { pending: 0, approved: 1, blocked: 2 };
+        return (order[a.status] ?? 9) - (order[b.status] ?? 9);
+      });
+
+      if (sorted.length === 0) {
+        adminUsersList.innerHTML = `<p class="text-xs text-emerald-200/60 text-center py-6">Пока нет других пользователей</p>`;
+        return;
+      }
+
+      adminUsersList.innerHTML = sorted.map(u => {
+        const isSelf = (u.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        const badge = u.status === "approved"
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Разрешён</span>`
+          : u.status === "blocked"
+          ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">Заблокирован</span>`
+          : `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">Ожидает</span>`;
+
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#071811] border border-emerald-900/60">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${u.photoURL || ''}" alt="" class="w-9 h-9 rounded-full object-cover border border-emerald-700/50 ${u.photoURL ? '' : 'hidden'}" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="text-xs font-extrabold text-white truncate">${escapeHtml(u.displayName || "Без имени")}</p>
+                  ${badge}
+                </div>
+                <p class="text-[11px] text-emerald-200/70 truncate">${escapeHtml(u.email || u.uid)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${isSelf ? `<span class="text-[11px] font-bold text-sky-300 px-2">Главный админ</span>` : `
+                ${u.status !== "approved" ? `
+                  <button type="button" data-user-approve="${u.uid}" class="px-2.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+                    Разрешить
+                  </button>
+                ` : ""}
+                ${u.status !== "blocked" ? `
+                  <button type="button" data-user-block="${u.uid}" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
+                    Запретить
+                  </button>
+                ` : ""}
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    openUsersAdminBtn.addEventListener("click", () => {
+      renderAdminUsersList();
+      usersAdminModal.classList.remove("hidden");
+      usersAdminModal.classList.add("flex");
+    });
+    document.getElementById("closeUsersAdminModal").addEventListener("click", () => {
+      usersAdminModal.classList.add("hidden");
+      usersAdminModal.classList.remove("flex");
+    });
+
+    adminUsersList.addEventListener("click", async (e) => {
+      const approveUid = e.target.getAttribute("data-user-approve");
+      if (approveUid) {
+        await setDoc(doc(db, "access_requests", approveUid), { status: "approved", updatedAt: Date.now() }, { merge: true });
+        showToast("Доступ пользователю разрешён");
+        return;
+      }
+      const blockUid = e.target.getAttribute("data-user-block");
+      if (blockUid) {
+        await setDoc(doc(db, "access_requests", blockUid), { status: "blocked", updatedAt: Date.now() }, { merge: true });
+        showToast("Доступ пользователю закрыт");
+      }
+    });
 
     function subscribeCloud(uid) {
       if (unsubPacks) unsubPacks();
@@ -940,10 +1393,10 @@
           categories = {
             games: Array.isArray(data.games) && data.games.length ? data.games : [...DEFAULT_GAMES],
             types: Array.isArray(data.types) && data.types.length ? data.types : [...DEFAULT_TYPES],
-            noteTemplates: Array.isArray(data.noteTemplates) && data.noteTemplates.length ? data.noteTemplates : [...DEFAULT_NOTE_TEMPLATES]
+            noteTemplates: Array.isArray(data.noteTemplates) && data.noteTemplates.length ? data.noteTemplates : [...DEFAULT_NOTE_TEMPLATES],
+            shareMessageTemplate: typeof data.shareMessageTemplate === "string" && data.shareMessageTemplate.trim() ? data.shareMessageTemplate : DEFAULT_SHARE_TEMPLATE
           };
           if (!categories.types.includes("Другое")) categories.types.unshift("Другое");
-          saveLocalData();
           populateCategorySelects();
           renderCategoriesManager();
           renderPacks();
@@ -955,27 +1408,24 @@
       const colRef = collection(db, "users", uid, "vouchers");
       unsubPacks = onSnapshot(colRef, (snap) => {
         packs = snap.docs.map(d => normalizePack({ id: d.id, ...d.data() }));
-        saveLocalData();
         setSyncState("ok", "Синхронизировано");
         updateStats();
         renderPacks();
       }, () => {
-        setSyncState("warn", "Ошибка облака");
+        setSyncState("warn", "Нет прав доступа к базе");
       });
     }
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       currentUser = user;
-      renderAuthUI(user);
-      if (user) {
-        subscribeCloud(user.uid);
-      } else {
+      if (!user) {
         if (unsubPacks) unsubPacks();
         if (unsubCats) unsubCats();
-        setSyncState("warn", "Локально (войдите для синка)");
-        updateStats();
-        renderPacks();
+        if (unsubUsers) unsubUsers();
+        showGateState("login");
+        return;
       }
+      await verifyUserAccess(user);
     });
 
     function populateCategorySelects() {
@@ -1000,6 +1450,8 @@
     }
 
     function renderCategoriesManager() {
+      shareMsgTemplateInput.value = categories.shareMessageTemplate || DEFAULT_SHARE_TEMPLATE;
+
       gamesList.innerHTML = categories.games.map(g => `
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0e241b] border border-emerald-800/60 text-xs font-semibold text-emerald-100">
           ${escapeHtml(g)}
@@ -1023,7 +1475,6 @@
     }
 
     async function saveCategories() {
-      saveLocalData();
       populateCategorySelects();
       renderCategoriesManager();
       renderPacks();
@@ -1032,6 +1483,13 @@
       }
     }
 
+    document.getElementById("saveShareMsgTplBtn").addEventListener("click", async () => {
+      const val = shareMsgTemplateInput.value.trim() || DEFAULT_SHARE_TEMPLATE;
+      categories.shareMessageTemplate = val;
+      await saveCategories();
+      showToast("Шаблон сообщения сохранён");
+    });
+
     async function addRewardType(rawVal, selectAfter = false) {
       const val = (rawVal || "").trim();
       if (!val) return;
@@ -1039,9 +1497,7 @@
         categories.types.push(val);
         await saveCategories();
       }
-      if (selectAfter) {
-        voucherType.value = val;
-      }
+      if (selectAfter) voucherType.value = val;
       showToast(`Тип «${val}» добавлен`);
     }
 
@@ -1100,7 +1556,7 @@
     }
 
     function isPackExpiringSoon(pack) {
-      if (isPackExpired(pack)) return false;
+      if (pack.deleted || isPackExpired(pack)) return false;
       const freeCount = pack.links.filter(l => !l.claimed).length;
       if (freeCount === 0) return false;
       const diff = new Date(pack.expiresAt).getTime() - Date.now();
@@ -1131,13 +1587,17 @@
     }
 
     function updateStats() {
+      const activePacks = packs.filter(p => !p.deleted);
+      const trashedPacks = packs.filter(p => p.deleted);
+      trashCountBadge.textContent = trashedPacks.length;
+
       let totalLinks = 0;
       let freeLinks = 0;
       let claimedLinks = 0;
       let wastedLinks = 0;
       let wastedPacksCount = 0;
 
-      packs.forEach(p => {
+      activePacks.forEach(p => {
         const total = p.links.length;
         const claimed = p.links.filter(l => l.claimed).length;
         const unclaimed = total - claimed;
@@ -1155,21 +1615,34 @@
       });
 
       document.getElementById("statTotalLinks").textContent = totalLinks;
-      document.getElementById("statPacksSub").textContent = `в ${packs.length} наборах`;
+      document.getElementById("statPacksSub").textContent = `в ${activePacks.length} наборах`;
       document.getElementById("statFreeLinks").textContent = freeLinks;
       document.getElementById("statClaimedLinks").textContent = claimedLinks;
-      document.getElementById("statExpiring").textContent = packs.filter(isPackExpiringSoon).length;
+      document.getElementById("statExpiring").textContent = activePacks.filter(isPackExpiringSoon).length;
       document.getElementById("statWastedLinks").textContent = wastedLinks;
       document.getElementById("statWastedSub").textContent = `в ${wastedPacksCount} истекших паках`;
     }
 
+    function highlightMatchText(text, query) {
+      const safe = escapeHtml(text || "");
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(${escapedQuery})`, "gi");
+      return safe.replace(re, `<mark class="bg-amber-400 text-slate-950 font-extrabold px-0.5 rounded">$1</mark>`);
+    }
+
     function renderPacks() {
-      const q = searchInput.value.trim().toLowerCase();
+      const rawQuery = searchInput.value.trim();
+      const q = rawQuery.toLowerCase();
       const gFilter = filterGame.value;
       const tFilter = filterType.value;
       const sortMode = sortSelect.value;
 
-      let list = packs.filter(p => {
+      const basePool = currentStatusFilter === "TRASH"
+        ? packs.filter(p => p.deleted)
+        : packs.filter(p => !p.deleted);
+
+      let list = basePool.filter(p => {
         const expired = isPackExpired(p);
         const total = p.links.length;
         const claimed = p.links.filter(l => l.claimed).length;
@@ -1192,6 +1665,15 @@
       });
 
       list.sort((a, b) => {
+        // Pinned packs always stay at top
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+
+        if (sortMode === "expiryActiveFirst") {
+          const expA = isPackExpired(a);
+          const expB = isPackExpired(b);
+          if (expA !== expB) return expA ? 1 : -1;
+          return (new Date(a.expiresAt).getTime() || 0) - (new Date(b.expiresAt).getTime() || 0);
+        }
         if (sortMode === "expiryAsc") {
           return (new Date(a.expiresAt).getTime() || 0) - (new Date(b.expiresAt).getTime() || 0);
         }
@@ -1203,7 +1685,7 @@
         return (b.createdAt || 0) - (a.createdAt || 0);
       });
 
-      shownCount.textContent = `Показано: ${list.length} из ${packs.length}`;
+      shownCount.textContent = `Показано: ${list.length} из ${basePool.length}`;
       vouchersGrid.className = compactMode
         ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 items-start"
         : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start";
@@ -1211,6 +1693,12 @@
       if (list.length === 0) {
         vouchersGrid.innerHTML = "";
         emptyState.classList.remove("hidden");
+        document.getElementById("emptyTitle").textContent = currentStatusFilter === "TRASH"
+          ? "Корзина пуста"
+          : "В этом разделе пока пусто";
+        document.getElementById("emptyDesc").textContent = currentStatusFilter === "TRASH"
+          ? "Случайно удалённые наборы будут храниться здесь, пока ты сам их не восстановишь или не сотрёшь навсегда."
+          : "Нажми «Добавить пак» или переключи вкладку фильтра (например, на «Все»).";
         return;
       }
 
@@ -1220,18 +1708,31 @@
         const total = p.links.length;
         const claimed = p.links.filter(l => l.claimed).length;
         const free = total - claimed;
+        const isFullyClaimed = total > 0 && free === 0;
         const cd = formatCountdown(p.expiresAt);
-        const isExpanded = expandedPacks.has(p.id);
 
-        const orderedLinks = [
-          ...p.links.filter(l => !l.claimed),
-          ...p.links.filter(l => l.claimed)
-        ];
+        // Auto-expand pack if search query matches any link URL or note inside this pack
+        const matchingLinksInPack = q
+          ? p.links.filter(l => (l.url || "").toLowerCase().includes(q) || (l.note || "").toLowerCase().includes(q))
+          : [];
+        const hasSearchMatchInLinks = matchingLinksInPack.length > 0;
+        const isExpanded = expandedPacks.has(p.id) || hasSearchMatchInLinks;
+
+        // Sort links: matching search items first (if searching), then unclaimed in original order, then claimed in original order
+        const orderedLinks = [...p.links].sort((a, b) => {
+          if (hasSearchMatchInLinks) {
+            const aMatch = (a.url || "").toLowerCase().includes(q) || (a.note || "").toLowerCase().includes(q);
+            const bMatch = (b.url || "").toLowerCase().includes(q) || (b.note || "").toLowerCase().includes(q);
+            if (aMatch !== bMatch) return aMatch ? -1 : 1;
+          }
+          if (a.claimed !== b.claimed) return a.claimed ? 1 : -1;
+          return (a.order || 0) - (b.order || 0);
+        });
 
         const counterBadgeClass = expired
           ? "bg-rose-500/20 text-rose-300 border-rose-500/35"
-          : free === 0
-          ? "bg-slate-700/40 text-slate-300 border-slate-600/50"
+          : isFullyClaimed
+          ? "bg-slate-700/50 text-slate-300 border-slate-600/50"
           : "bg-emerald-500/20 text-emerald-300 border-emerald-500/35";
 
         const timerColor = cd.level === "expired"
@@ -1246,74 +1747,98 @@
         const copyBtnText = autoClaimOnCopy ? "Копир. и отдать" : "Копировать своб.";
         const copyBtnMiniText = autoClaimOnCopy ? "Копир.+отдать" : "Копир. своб.";
 
-        const wastedBannerHtml = (expired && free > 0)
+        // Greyscale + diagonal strike on fully claimed packs when viewed in ALL or COMPLETED
+        const applyClaimedVisuals = isFullyClaimed && (currentStatusFilter === "ALL" || currentStatusFilter === "COMPLETED");
+        const titleStrikeClass = applyClaimedVisuals ? "line-through text-slate-400" : "text-white";
+        const imgGreyClass = applyClaimedVisuals ? "grayscale opacity-50" : "";
+        const imgStrikeOverlayClass = applyClaimedVisuals ? "claimed-diagonal-strike" : "";
+
+        const gameBadgeClass = getGameBadgeClass(p.game || "Brawl Stars");
+
+        const wastedBannerHtml = (!p.deleted && expired && free > 0)
           ? `<div class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[11px] font-bold flex items-center justify-between">
                <span>🔥 Сгорело неразданных ссылок:</span>
                <span>${free} из ${total}</span>
              </div>`
           : "";
 
+        // Avatar placeholder when no photo uploaded
+        const cardMediaHtml = p.image
+          ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fitClass} ${imgGreyClass}" />`
+          : `<button type="button" data-edit="${p.id}" title="Нажми, чтобы добавить скриншот награды"
+               class="w-full h-full flex flex-col items-center justify-center gap-1.5 group cursor-pointer ${imgGreyClass}">
+               <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-pink-400/60 shadow-md group-hover:scale-105 transition">${ORIGINAL_PIN_SVG}</div>
+               <span class="px-2.5 py-0.5 rounded-lg bg-black/55 border border-emerald-500/30 text-[11px] font-bold text-emerald-200 group-hover:text-white">
+                 + Добавить фото награды
+               </span>
+             </button>`;
+
         if (compactMode) {
           return `
-            <article class="bg-card/95 hover:bg-cardHover border border-emerald-900/60 rounded-2xl p-3 space-y-2.5 shadow-lg shadow-black/30">
+            <article class="bg-card/95 hover:bg-cardHover border ${p.pinned ? "border-amber-400/60" : "border-emerald-900/60"} rounded-2xl p-3 space-y-2.5 shadow-lg shadow-black/30">
               <div class="flex items-center gap-2.5">
-                <div class="w-12 h-12 rounded-xl bg-[#071811] border border-emerald-900/60 flex items-center justify-center overflow-hidden shrink-0">
+                <div class="relative w-12 h-12 rounded-xl bg-[#071811] border border-emerald-900/60 flex items-center justify-center overflow-hidden shrink-0 ${imgStrikeOverlayClass}">
                   ${p.image
-                    ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fitClass}" />`
-                    : `<div class="w-8 h-8 opacity-65">${PIN_CHILL_SVG}</div>`
+                    ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fitClass} ${imgGreyClass}" />`
+                    : `<div data-edit="${p.id}" title="Добавить фото" class="w-full h-full cursor-pointer ${imgGreyClass}">${ORIGINAL_PIN_SVG}</div>`
                   }
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-1.5">
-                    <h3 class="text-sm font-extrabold text-white truncate">${escapeHtml(p.title)}</h3>
+                    <h3 class="text-sm font-extrabold truncate ${titleStrikeClass}">${highlightMatchText(p.title, rawQuery)}</h3>
                     <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border shrink-0 ${counterBadgeClass}">${claimed}/${total}</span>
                   </div>
                   <div class="flex items-center justify-between text-[11px] mt-0.5 gap-2">
-                    <span class="text-emerald-300/70 truncate">${escapeHtml(p.game || "")} • ${escapeHtml(p.type || "")}</span>
+                    <span class="px-1.5 py-0.2 rounded border text-[10px] font-bold truncate ${gameBadgeClass}">${escapeHtml(p.game || "")}</span>
                     <span class="${timerColor} shrink-0">${expired && free > 0 ? `Сгорело: ${free}` : cd.label}</span>
                   </div>
                 </div>
                 <div class="flex flex-col gap-0.5 shrink-0">
-                  <button type="button" data-edit="${p.id}" class="p-1 rounded text-emerald-300/70 hover:text-white" title="Изменить">✎</button>
-                  <button type="button" data-delete="${p.id}" class="p-1 rounded text-emerald-300/70 hover:text-rose-400" title="Удалить">×</button>
+                  ${p.deleted ? `
+                    <button type="button" data-restore="${p.id}" class="p-1 rounded text-emerald-300 hover:text-white" title="Восстановить">↩</button>
+                    <button type="button" data-hard-delete="${p.id}" class="p-1 rounded text-rose-400 hover:text-rose-300" title="Удалить навсегда">×</button>
+                  ` : `
+                    <button type="button" data-pin="${p.id}" class="p-1 rounded ${p.pinned ? "text-amber-400" : "text-emerald-300/50 hover:text-amber-300"}" title="Закрепить">📌</button>
+                    <button type="button" data-delete="${p.id}" class="p-1 rounded text-emerald-300/70 hover:text-rose-400" title="В корзину">×</button>
+                  `}
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" data-copy-next="${p.id}" ${free === 0 || expired ? "disabled" : ""}
-                  class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition ${
-                    free === 0 || expired
-                      ? "bg-slate-800/60 text-slate-500 cursor-not-allowed"
-                      : "bg-emerald-400 hover:bg-emerald-300 text-slate-950"
-                  }">
-                  ${copyBtnMiniText}
-                </button>
-                <button type="button" data-toggle-expand="${p.id}"
-                  class="px-2 py-1.5 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 border border-emerald-800/60 text-[11px] font-bold transition">
-                  ${isExpanded ? "Скрыть" : `Список (${total})`}
-                </button>
-              </div>
+              ${p.deleted ? `
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-restore="${p.id}" class="px-2 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-[11px] font-extrabold">Восстановить</button>
+                  <button type="button" data-hard-delete="${p.id}" class="px-2 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-[11px] font-bold">Навсегда</button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-copy-next="${p.id}" ${free === 0 || expired ? "disabled" : ""}
+                    class="px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition ${
+                      free === 0 || expired
+                        ? "bg-slate-800/60 text-slate-500 cursor-not-allowed"
+                        : "bg-emerald-400 hover:bg-emerald-300 text-slate-950"
+                    }">
+                    ${copyBtnMiniText}
+                  </button>
+                  <button type="button" data-toggle-expand="${p.id}"
+                    class="px-2 py-1.5 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 border border-emerald-800/60 text-[11px] font-bold transition">
+                    ${isExpanded ? "Скрыть" : `Список (${total})`}
+                  </button>
+                </div>
+              `}
 
-              ${renderExpandedLinksHtml(p, orderedLinks, isExpanded)}
+              ${renderExpandedLinksHtml(p, orderedLinks, isExpanded, rawQuery)}
             </article>
           `;
         }
 
         return `
-          <article class="bg-card/95 hover:bg-cardHover border border-emerald-900/60 rounded-3xl overflow-hidden flex flex-col justify-between transition shadow-xl shadow-black/35">
+          <article class="bg-card/95 hover:bg-cardHover border ${p.pinned ? "border-amber-400/65 ring-1 ring-amber-400/25" : "border-emerald-900/60"} rounded-3xl overflow-hidden flex flex-col justify-between transition shadow-xl shadow-black/35">
             <div>
-              <div class="relative w-full h-48 sm:h-52 bg-gradient-to-b from-[#0f2c20] via-[#091c15] to-[#06130e] border-b border-emerald-900/50 flex items-center justify-center overflow-hidden">
-                ${p.image ? `
-                  <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fitClass}" />
-                ` : `
-                  <div class="flex flex-col items-center gap-1 text-emerald-300/40 text-xs">
-                    <div class="w-12 h-12 opacity-60">${PIN_CHILL_SVG}</div>
-                    <span>Без скриншота</span>
-                  </div>
-                `}
+              <div class="relative w-full h-48 sm:h-52 bg-gradient-to-b from-[#0f2c20] via-[#091c15] to-[#06130e] border-b border-emerald-900/50 flex items-center justify-center overflow-hidden ${imgStrikeOverlayClass}">
+                ${cardMediaHtml}
 
                 <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#05110d]/85 backdrop-blur-md text-emerald-300 border border-emerald-400/30">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border backdrop-blur-md shadow ${gameBadgeClass}">
                     ${escapeHtml(p.game || "Brawl Stars")}
                   </span>
                   <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#05110d]/85 backdrop-blur-md text-emerald-100 border border-emerald-700/40">
@@ -1322,22 +1847,38 @@
                 </div>
 
                 <div class="absolute top-3 right-3 flex items-center gap-1 bg-[#05110d]/85 backdrop-blur-md p-1 rounded-xl border border-emerald-800/50">
-                  <button type="button" data-edit="${p.id}" class="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-800/60 transition" title="Редактировать набор">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                    </svg>
-                  </button>
-                  <button type="button" data-delete="${p.id}" class="p-1.5 rounded-lg text-emerald-200 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Удалить набор">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                  </button>
+                  ${p.deleted ? `
+                    <button type="button" data-restore="${p.id}" class="px-2 py-1 rounded-lg text-xs font-bold text-emerald-300 hover:bg-emerald-800/60 transition" title="Восстановить набор">
+                      Восстановить
+                    </button>
+                    <button type="button" data-hard-delete="${p.id}" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/20 transition" title="Удалить навсегда">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  ` : `
+                    <button type="button" data-pin="${p.id}" class="p-1.5 rounded-lg transition ${p.pinned ? "text-amber-400 bg-amber-400/15" : "text-emerald-200/70 hover:text-amber-300 hover:bg-emerald-800/60"}" title="${p.pinned ? "Открепить" : "Закрепить наверху"}">
+                      <svg class="w-4 h-4" fill="${p.pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                      </svg>
+                    </button>
+                    <button type="button" data-edit="${p.id}" class="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-emerald-800/60 transition" title="Редактировать набор">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button type="button" data-delete="${p.id}" class="p-1.5 rounded-lg text-emerald-200 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Переместить в Удалённые">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  `}
                 </div>
               </div>
 
               <div class="p-4 space-y-3">
                 <div class="flex items-start justify-between gap-2.5">
-                  <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">${escapeHtml(p.title)}</h3>
+                  <h3 class="text-base sm:text-lg font-extrabold leading-snug ${titleStrikeClass}">${highlightMatchText(p.title, rawQuery)}</h3>
                   <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border shrink-0 ${counterBadgeClass}">
                     ${claimed}/${total} отдано
                   </span>
@@ -1350,29 +1891,42 @@
                   <span class="${timerColor}">${cd.label}</span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" data-copy-next="${p.id}" ${free === 0 || expired ? "disabled" : ""}
-                    class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
-                      free === 0 || expired
-                        ? "bg-slate-800/60 text-slate-500 cursor-not-allowed"
-                        : "bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-md shadow-emerald-500/20"
-                    }">
-                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span>${copyBtnText}</span>
-                  </button>
+                ${p.deleted ? `
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-restore="${p.id}"
+                      class="px-3 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+                      ↩ Восстановить пак
+                    </button>
+                    <button type="button" data-hard-delete="${p.id}"
+                      class="px-3 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-500/35 text-xs font-bold transition">
+                      Удалить навсегда
+                    </button>
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-copy-next="${p.id}" ${free === 0 || expired ? "disabled" : ""}
+                      class="px-3 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                        free === 0 || expired
+                          ? "bg-slate-800/60 text-slate-500 cursor-not-allowed"
+                          : "bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-md shadow-emerald-500/20"
+                      }">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      <span>${copyBtnText}</span>
+                    </button>
 
-                  <button type="button" data-toggle-expand="${p.id}"
-                    class="px-3 py-2.5 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 border border-emerald-800/60 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                    <span>${isExpanded ? "Скрыть ссылки" : `Ссылки (${total})`}</span>
-                    <svg class="w-3.5 h-3.5 transition-transform ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                </div>
+                    <button type="button" data-toggle-expand="${p.id}"
+                      class="px-3 py-2.5 rounded-xl bg-[#0e241b] hover:bg-[#153528] text-emerald-100 border border-emerald-800/60 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                      <span>${isExpanded ? "Скрыть ссылки" : `Ссылки (${total})`}</span>
+                      <svg class="w-3.5 h-3.5 transition-transform ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
+                `}
 
-                ${renderExpandedLinksHtml(p, orderedLinks, isExpanded)}
+                ${renderExpandedLinksHtml(p, orderedLinks, isExpanded, rawQuery)}
               </div>
             </div>
           </article>
@@ -1380,9 +1934,9 @@
       }).join("");
     }
 
-    // Zebra alternating backgrounds + quick note templates + claimed greyed/strikethrough at bottom
-    function renderExpandedLinksHtml(p, orderedLinks, isExpanded) {
+    function renderExpandedLinksHtml(p, orderedLinks, isExpanded, rawQuery = "") {
       if (!isExpanded) return "";
+      const q = rawQuery.trim().toLowerCase();
       const templatesHtml = (categories.noteTemplates || []).map(tpl => `
         <button type="button" data-apply-tpl="${escapeAttr(p.id)}:${escapeAttr(tpl)}"
           class="px-2 py-0.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/25 border border-emerald-500/25 text-[10px] font-semibold text-emerald-300 transition">
@@ -1395,21 +1949,41 @@
           ${orderedLinks.length === 0 ? `<p class="text-xs text-emerald-200/50 text-center py-2">Ссылок пока нет</p>` : ""}
           ${orderedLinks.map((lnk, idx) => {
             const isOddRow = idx % 2 === 1;
-            const rowBg = lnk.claimed
-              ? (isOddRow ? "bg-[#09110e]/85 border-slate-800/80 opacity-60" : "bg-[#0d1814]/85 border-slate-800/80 opacity-60")
+            const isSearchMatched = q && ((lnk.url || "").toLowerCase().includes(q) || (lnk.note || "").toLowerCase().includes(q));
+
+            const rowBg = isSearchMatched
+              ? "bg-amber-500/20 border-amber-400 ring-1 ring-amber-400/50"
+              : lnk.claimed
+              ? (isOddRow ? "bg-[#09110e]/85 border-slate-800/80 opacity-75" : "bg-[#0d1814]/85 border-slate-800/80 opacity-75")
               : (isOddRow ? "bg-[#143024] border-emerald-700/60" : "bg-[#091c14] border-emerald-900/70");
+
+            const displayNum = lnk.order || (idx + 1);
 
             return `
               <div class="rounded-xl p-2.5 border transition ${rowBg}">
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-bold text-emerald-300/50 w-4 text-center shrink-0">${idx + 1}</span>
+                  <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-black/40 text-emerald-300/80 shrink-0">#${displayNum}</span>
                   <input type="checkbox" data-toggle-link="${p.id}:${lnk.id}" ${lnk.claimed ? "checked" : ""}
-                    title="Отметить как отданную"
+                    title="${lnk.claimed ? "Снять отметку и вернуть в свободные" : "Отметить как отданную"}"
                     class="w-4 h-4 rounded accent-emerald-400 cursor-pointer shrink-0" />
 
                   <span class="text-xs truncate flex-1 select-all ${
                     lnk.claimed ? "line-through text-slate-400" : "text-emerald-50 font-medium"
-                  }">${escapeHtml(lnk.url)}</span>
+                  }">${highlightMatchText(lnk.url, rawQuery)}</span>
+
+                  ${lnk.claimed ? `
+                    <button type="button" data-restore-link="${p.id}:${lnk.id}"
+                      title="Вернуть ссылку обратно в свободные"
+                      class="px-2 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/35 text-amber-300 border border-amber-400/30 text-[10px] font-extrabold shrink-0 transition">
+                      Вернуть
+                    </button>
+                  ` : `
+                    <button type="button" data-copy-share="${escapeAttr(lnk.url)}"
+                      title="Скопировать готовое сообщение с шаблоном"
+                      class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 text-[10px] font-bold shrink-0 transition">
+                      Пост
+                    </button>
+                  `}
 
                   <button type="button" data-copy-url="${escapeAttr(lnk.url)}"
                     class="px-2 py-1 rounded-lg text-[11px] font-bold shrink-0 transition ${
@@ -1420,6 +1994,12 @@
                     Копир.
                   </button>
                 </div>
+
+                ${isSearchMatched && lnk.note ? `
+                  <div class="mt-1 pl-6 text-[11px] text-amber-200">
+                    Совпадение в заметке: ${highlightMatchText(lnk.note, rawQuery)}
+                  </div>
+                ` : ""}
 
                 <div class="mt-2 pl-6 space-y-1.5">
                   <input type="text" data-link-note="${p.id}:${lnk.id}" value="${escapeAttr(lnk.note || "")}"
@@ -1436,10 +2016,12 @@
             `;
           }).join("")}
 
-          <button type="button" data-quick-add-link="${p.id}"
-            class="w-full py-2 rounded-xl border border-dashed border-emerald-800/70 hover:border-emerald-400/70 text-xs font-bold text-emerald-200 hover:text-emerald-300 transition">
-            + Добавить ещё ссылку в этот набор
-          </button>
+          ${!p.deleted ? `
+            <button type="button" data-quick-add-link="${p.id}"
+              class="w-full py-2 rounded-xl border border-dashed border-emerald-800/70 hover:border-emerald-400/70 text-xs font-bold text-emerald-200 hover:text-emerald-300 transition">
+              + Добавить ещё ссылку в этот набор
+            </button>
+          ` : ""}
         </div>
       `;
     }
@@ -1449,14 +2031,40 @@
       if (currentUser) {
         setSyncState("sync", "Сохранение...");
         await setDoc(doc(db, "users", currentUser.uid, "vouchers", pack.id), pack);
-      } else {
-        const idx = packs.findIndex(x => x.id === pack.id);
-        if (idx >= 0) packs[idx] = pack;
-        else packs.unshift(pack);
-        saveLocalData();
-        updateStats();
-        renderPacks();
       }
+    }
+
+    // Duplicate checker across all existing packs
+    function findDuplicateLinks(urlsToCheck, ignorePackId = "") {
+      const urlToPackMap = new Map();
+      for (const p of packs) {
+        if (p.id === ignorePackId) continue;
+        for (const l of p.links) {
+          urlToPackMap.set(l.url.trim(), `${p.title}${p.deleted ? " (в Удалённых)" : ""}`);
+        }
+      }
+      const found = [];
+      for (const u of urlsToCheck) {
+        const clean = u.trim();
+        if (urlToPackMap.has(clean)) {
+          found.push({ url: clean, packTitle: urlToPackMap.get(clean) });
+        }
+      }
+      return found;
+    }
+
+    function updateDuplicateWarningBanner() {
+      const currentEditId = editVoucherId.value || "";
+      const urls = modalLinks.map(l => l.url).filter(Boolean);
+      const dupes = findDuplicateLinks(urls, currentEditId);
+      if (dupes.length === 0) {
+        duplicateWarningBox.classList.add("hidden");
+        duplicateWarningBox.innerHTML = "";
+        return;
+      }
+      const uniquePackNames = [...new Set(dupes.map(d => `«${escapeHtml(d.packTitle)}»`))].join(", ");
+      duplicateWarningBox.innerHTML = `⚠️ <b>Обнаружены дубли (${dupes.length} шт.):</b> эти ссылки уже есть в наборе ${uniquePackNames}.`;
+      duplicateWarningBox.classList.remove("hidden");
     }
 
     function parseSupercellInput(rawText) {
@@ -1515,6 +2123,7 @@
 
         extractedLinks.push({
           id: "lnk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          order: extractedLinks.length + 1,
           url,
           claimed: isClaimed,
           note: ""
@@ -1534,23 +2143,19 @@
         return;
       }
 
-      if (detectedTitle && !voucherTitle.value.trim()) {
-        voucherTitle.value = detectedTitle;
-      }
-      if (detectedExpiryIso) {
-        voucherExpiry.value = toDatetimeLocalValue(detectedExpiryIso);
-      }
-      if (detectedGame && categories.games.includes(detectedGame)) {
-        voucherGame.value = detectedGame;
-      }
+      if (detectedTitle && !voucherTitle.value.trim()) voucherTitle.value = detectedTitle;
+      if (detectedExpiryIso) setDateFieldsFromIso(detectedExpiryIso);
+      if (detectedGame && categories.games.includes(detectedGame)) voucherGame.value = detectedGame;
 
       modalLinks = modalLinks.filter(l => (l.url || "").trim().length > 0);
+      let maxOrder = modalLinks.reduce((m, l) => Math.max(m, l.order || 0), 0);
 
       const existingUrls = new Set(modalLinks.map(l => l.url));
       let addedCount = 0;
       for (const item of extractedLinks) {
         if (!existingUrls.has(item.url)) {
-          modalLinks.push(item);
+          maxOrder++;
+          modalLinks.push({ ...item, order: maxOrder });
           existingUrls.add(item.url);
           addedCount++;
         }
@@ -1558,6 +2163,7 @@
 
       bulkPasteInput.value = "";
       renderModalLinks();
+      updateDuplicateWarningBanner();
       showToast(`Распознано ссылок: ${addedCount}`);
     });
 
@@ -1570,6 +2176,7 @@
 
       modalLinksList.innerHTML = modalLinks.map((lnk, idx) => `
         <div class="flex items-center gap-2 bg-[#06130e] border border-emerald-900/60 rounded-xl p-2">
+          <span class="text-[10px] font-bold text-emerald-300/60 w-5 text-center shrink-0">#${lnk.order || (idx + 1)}</span>
           <input type="checkbox" data-modal-link-claimed="${idx}" ${lnk.claimed ? "checked" : ""} title="Отдана" class="w-4 h-4 accent-emerald-400 shrink-0" />
           <input type="url" required data-modal-link-url="${idx}" value="${escapeAttr(lnk.url)}" placeholder="https://link.brawlstars.com/voucher/..."
             class="flex-1 min-w-0 bg-transparent text-xs text-white placeholder-emerald-200/35 outline-none" />
@@ -1581,8 +2188,10 @@
     }
 
     document.getElementById("addSingleLinkRowBtn").addEventListener("click", () => {
+      const nextOrder = modalLinks.reduce((m, l) => Math.max(m, l.order || 0), 0) + 1;
       modalLinks.push({
         id: "lnk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        order: nextOrder,
         url: "",
         claimed: false,
         note: ""
@@ -1592,8 +2201,10 @@
 
     modalLinksList.addEventListener("input", (e) => {
       const urlIdx = e.target.getAttribute("data-modal-link-url");
-      if (urlIdx !== null) modalLinks[Number(urlIdx)].url = e.target.value;
-
+      if (urlIdx !== null) {
+        modalLinks[Number(urlIdx)].url = e.target.value;
+        updateDuplicateWarningBanner();
+      }
       const noteIdx = e.target.getAttribute("data-modal-link-note");
       if (noteIdx !== null) modalLinks[Number(noteIdx)].note = e.target.value;
     });
@@ -1608,6 +2219,7 @@
       if (delIdx !== null) {
         modalLinks.splice(Number(delIdx), 1);
         renderModalLinks();
+        updateDuplicateWarningBanner();
       }
     });
 
@@ -1646,37 +2258,32 @@
       }
     }
 
-    function toDatetimeLocalValue(isoOrMs) {
-      const d = isoOrMs ? new Date(isoOrMs) : new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
-      if (isNaN(d.getTime())) return "";
-      const pad = n => String(n).padStart(2, "0");
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
     function openVoucherModal(existing = null, prefillImage = "", focusBulk = false) {
       bulkPasteInput.value = "";
       quickCustomTypeInput.value = "";
+      duplicateWarningBox.classList.add("hidden");
       if (existing) {
         modalTitle.textContent = "Редактировать набор";
         editVoucherId.value = existing.id;
         voucherTitle.value = existing.title || "";
         voucherGame.value = existing.game || categories.games[0] || "";
         voucherType.value = existing.type || "Другое";
-        voucherExpiry.value = toDatetimeLocalValue(existing.expiresAt);
+        setDateFieldsFromIso(existing.expiresAt);
         voucherImageFit.value = existing.imageFit || "contain";
         setModalImage(existing.image || "");
-        modalLinks = existing.links.map(l => ({ ...l }));
+        modalLinks = existing.links.map((l, i) => ({ ...l, order: l.order || (i + 1) }));
       } else {
         modalTitle.textContent = "Новый набор ваучеров";
         editVoucherId.value = "";
         voucherForm.reset();
         voucherGame.value = categories.games[0] || "";
         voucherType.value = categories.types.includes("Другое") ? "Другое" : (categories.types[0] || "");
-        voucherExpiry.value = toDatetimeLocalValue();
+        setDateFieldsFromIso();
         voucherImageFit.value = "contain";
         setModalImage(prefillImage || "");
         modalLinks = [{
           id: "lnk_" + Date.now(),
+          order: 1,
           url: "",
           claimed: false,
           note: ""
@@ -1716,8 +2323,7 @@
     imageFileInput.addEventListener("change", async () => {
       const file = imageFileInput.files?.[0];
       if (!file) return;
-      const compressed = await compressImage(file);
-      setModalImage(compressed);
+      setModalImage(await compressImage(file));
     });
 
     clearImageBtn.addEventListener("click", (e) => {
@@ -1751,7 +2357,12 @@
     voucherForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const cleanedLinks = modalLinks
-        .map(l => ({ ...l, url: l.url.trim(), note: (l.note || "").trim() }))
+        .map((l, idx) => ({
+          ...l,
+          order: l.order || (idx + 1),
+          url: l.url.trim(),
+          note: (l.note || "").trim()
+        }))
         .filter(l => l.url.length > 0);
 
       if (cleanedLinks.length === 0) {
@@ -1767,9 +2378,12 @@
         title: voucherTitle.value.trim(),
         game: voucherGame.value,
         type: voucherType.value,
-        expiresAt: new Date(voucherExpiry.value).toISOString(),
+        expiresAt: getIsoFromDateFields(),
         image: currentImageData || "",
         imageFit: voucherImageFit.value,
+        pinned: existing?.pinned || false,
+        deleted: existing?.deleted || false,
+        deletedAt: existing?.deletedAt || null,
         links: cleanedLinks,
         createdAt: existing?.createdAt || Date.now(),
         updatedAt: Date.now()
@@ -1781,28 +2395,63 @@
     });
 
     vouchersGrid.addEventListener("click", async (e) => {
-      // Copy next free link (with optional auto-claim + undo)
+      // Copy next free link (NEVER deletes pack even when last link is claimed)
       const nextPackId = e.target.closest("[data-copy-next]")?.getAttribute("data-copy-next");
       if (nextPackId) {
         const pack = packs.find(p => p.id === nextPackId);
-        const freeLink = pack?.links.find(l => !l.claimed);
+        const freeLinksSorted = (pack?.links || [])
+          .filter(l => !l.claimed)
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+        const freeLink = freeLinksSorted[0];
         if (freeLink) {
           try {
             await navigator.clipboard.writeText(freeLink.url);
             if (autoClaimOnCopy) {
               freeLink.claimed = true;
               await persistPack(pack);
-              showToast("Скопирована и отмечена отданной", async () => {
+              const remaining = pack.links.filter(l => !l.claimed).length;
+              const statusMsg = remaining === 0
+                ? "Последняя ссылка отдана (пак перешёл в «Все розданы»)"
+                : `Ссылка #${freeLink.order} скопирована и отдана`;
+              showToast(statusMsg, async () => {
                 freeLink.claimed = false;
                 await persistPack(pack);
-                showToast("Возвращена в свободные");
+                showToast(`Ссылка #${freeLink.order} возвращена в свободные`);
               });
             } else {
-              showToast("Свободная ссылка скопирована");
+              showToast(`Свободная ссылка #${freeLink.order} скопирована`);
             }
           } catch {
             showToast("Не удалось скопировать");
           }
+        }
+        return;
+      }
+
+      // Restore single claimed link back to free
+      const restoreLinkPair = e.target.closest("[data-restore-link]")?.getAttribute("data-restore-link");
+      if (restoreLinkPair) {
+        const [packId, linkId] = restoreLinkPair.split(":");
+        const pack = packs.find(p => p.id === packId);
+        const link = pack?.links.find(l => l.id === linkId);
+        if (pack && link) {
+          link.claimed = false;
+          await persistPack(pack);
+          showToast(`Ссылка #${link.order} снова целая`);
+        }
+        return;
+      }
+
+      // Copy formatted winner message with user's custom template
+      const shareUrl = e.target.closest("[data-copy-share]")?.getAttribute("data-copy-share");
+      if (shareUrl) {
+        const tpl = categories.shareMessageTemplate || DEFAULT_SHARE_TEMPLATE;
+        const msg = tpl.includes("{link}") ? tpl.replace(/\{link\}/g, shareUrl) : `${tpl} ${shareUrl}`;
+        try {
+          await navigator.clipboard.writeText(msg);
+          showToast("Сообщение с шаблоном скопировано");
+        } catch {
+          showToast("Не удалось скопировать");
         }
         return;
       }
@@ -1854,6 +2503,17 @@
         return;
       }
 
+      const pinId = e.target.closest("[data-pin]")?.getAttribute("data-pin");
+      if (pinId) {
+        const pack = packs.find(p => p.id === pinId);
+        if (pack) {
+          pack.pinned = !pack.pinned;
+          await persistPack(pack);
+          showToast(pack.pinned ? "Пак закреплён наверху" : "Пак откреплён");
+        }
+        return;
+      }
+
       const editId = e.target.closest("[data-edit]")?.getAttribute("data-edit");
       if (editId) {
         const pack = packs.find(p => p.id === editId);
@@ -1861,17 +2521,42 @@
         return;
       }
 
+      // Soft delete -> move to Trash ("Удалённые")
       const delId = e.target.closest("[data-delete]")?.getAttribute("data-delete");
       if (delId) {
-        if (currentUser) {
-          await deleteDoc(doc(db, "users", currentUser.uid, "vouchers", delId));
-        } else {
-          packs = packs.filter(p => p.id !== delId);
-          saveLocalData();
-          updateStats();
-          renderPacks();
+        const pack = packs.find(p => p.id === delId);
+        if (pack) {
+          pack.deleted = true;
+          pack.deletedAt = Date.now();
+          await persistPack(pack);
+          showToast("Пак перемещён в «Удалённые»", async () => {
+            pack.deleted = false;
+            pack.deletedAt = null;
+            await persistPack(pack);
+            showToast("Пак восстановлен");
+          });
         }
-        showToast("Набор удалён");
+        return;
+      }
+
+      // Restore from Trash
+      const restoreId = e.target.closest("[data-restore]")?.getAttribute("data-restore");
+      if (restoreId) {
+        const pack = packs.find(p => p.id === restoreId);
+        if (pack) {
+          pack.deleted = false;
+          pack.deletedAt = null;
+          await persistPack(pack);
+          showToast("Пак восстановлен из корзины");
+        }
+        return;
+      }
+
+      // Permanent Delete from Trash
+      const hardDelId = e.target.closest("[data-hard-delete]")?.getAttribute("data-hard-delete");
+      if (hardDelId && currentUser) {
+        await deleteDoc(doc(db, "users", currentUser.uid, "vouchers", hardDelId));
+        showToast("Пак удалён навсегда");
       }
     });
 
@@ -1884,7 +2569,7 @@
         if (pack && link) {
           link.claimed = e.target.checked;
           await persistPack(pack);
-          showToast(link.claimed ? "Отмечено как отдано" : "Возвращено в свободные");
+          showToast(link.claimed ? `Ссылка #${link.order} отмечена отданной` : `Ссылка #${link.order} возвращена в свободные`);
         }
         return;
       }
@@ -1919,7 +2604,8 @@
         currentStatusFilter = btn.getAttribute("data-status");
         document.querySelectorAll(".status-tab").forEach(b => {
           b.classList.remove("bg-emerald-400", "text-slate-950", "font-extrabold");
-          if (b.getAttribute("data-status") !== "EXPIRING") {
+          const st = b.getAttribute("data-status");
+          if (st !== "EXPIRING" && st !== "TRASH") {
             b.classList.add("bg-[#0e241b]", "text-emerald-200", "font-semibold");
           }
         });
@@ -1931,7 +2617,6 @@
       });
     });
 
-    searchInput.addEventListener("input", renderPacks);
     filterGame.addEventListener("change", renderPacks);
     filterType.addEventListener("change", renderPacks);
     sortSelect.addEventListener("change", renderPacks);
@@ -1948,13 +2633,13 @@
       return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    loadLocalData();
+    loadPrefs();
     populateCategorySelects();
-    updateStats();
-    renderPacks();
     setInterval(() => {
-      updateStats();
-      renderPacks();
+      if (currentUser) {
+        updateStats();
+        renderPacks();
+      }
     }, 60000);
   </script>
 </body>
