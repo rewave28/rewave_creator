@@ -1243,28 +1243,24 @@
       const snap = await getDoc(accessRef);
 
       if (isAdminUser) {
-        if (!snap.exists() || snap.data().status !== "approved") {
-          await setDoc(accessRef, {
-            uid: user.uid,
-            email: user.email || "",
-            displayName: user.displayName || "Admin",
-            photoURL: user.photoURL || "",
-            status: "approved",
-            role: "admin",
-            updatedAt: Date.now()
-          }, { merge: true });
-        }
         openUsersAdminBtn.classList.remove("hidden");
         openUsersAdminBtn.classList.add("inline-flex");
         unlockAppShell(user);
         subscribeCloud(user.uid);
         subscribeAdminUsers();
+        setDoc(accessRef, {
+          uid: user.uid,
+          email: user.email || "",
+          displayName: user.displayName || "Admin",
+          photoURL: user.photoURL || "",
+          status: "approved",
+          role: "admin",
+          updatedAt: Date.now()
+        }, { merge: true }).catch(() => {});
         return;
       }
-
       openUsersAdminBtn.classList.add("hidden");
       openUsersAdminBtn.classList.remove("inline-flex");
-
       if (!snap.exists()) {
         await setDoc(accessRef, {
           uid: user.uid,
